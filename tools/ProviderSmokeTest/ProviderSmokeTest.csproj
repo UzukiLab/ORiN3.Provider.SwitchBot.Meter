@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardware check client: local RemoteEngine (127.0.0.1:7103) → wake up the SwitchBot Meter provider →
+       BluetoothController → ThermoHygrometerController → read Variables / print Events → clean up.
+       Option parsing, the run sequence (SmokeRunner, works on any IRootObject) and formatting are unit/E2E tested. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ProviderSmokeTest</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);NU1603</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Message.Client.ORiN3.RemoteEngine" Version="1.2.9" />
+    <PackageReference Include="Message.Client.ORiN3.Provider" Version="1.1.3" />
+    <ProjectReference Include="..\..\src\SwitchBot.Core\SwitchBot.Core.csproj" />
+    <InternalsVisibleTo Include="Azemichi.ORiN3.Provider.SwitchBot.Meter.Tests" />
+  </ItemGroup>
+</Project>

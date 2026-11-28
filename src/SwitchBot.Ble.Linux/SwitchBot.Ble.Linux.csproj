@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux backend: BlueZ over D-Bus (Tmds.DBus.Protocol). The D-Bus specific code is DBus/BlueZDBusBus.cs;
+       the rest works on plain CLR values and is unit tested with a fake bus. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>SwitchBot.Ble.Linux</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
+    <InternalsVisibleTo Include="SwitchBot.Ble.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SwitchBot.Core.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SwitchBot.Core\SwitchBot.Core.csproj" />
+    <Compile Include="..\TestShared\**\*.cs" LinkBase="TestShared" />
+  </ItemGroup>
+
+  <Import Project="..\TestShared\TestPackages.props" />
+</Project>

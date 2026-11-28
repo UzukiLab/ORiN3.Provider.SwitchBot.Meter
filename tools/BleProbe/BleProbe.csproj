@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardware check tool: Loader → backend → MeterScanCoordinator → MeterRegistry, prints the latest values.
+       framework-dependent net8.0; the OS backends are not referenced (they are loaded at run time like in the
+       provider package, 設計書 2章 案A) but published next to the exe by the DeployBleBackends targets below. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BleProbe</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>false</SelfContained>
+    <SBDeployBackends Condition="'$(SBDeployBackends)' == ''">true</SBDeployBackends>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SwitchBot.Core\SwitchBot.Core.csproj" />
+    <ProjectReference Include="..\..\src\SwitchBot.Ble.Loader\SwitchBot.Ble.Loader.csproj" />
+    <InternalsVisibleTo Include="SwitchBot.Ble.Tests" />
+  </ItemGroup>
+
+  <!-- RID win-* → Windows backend only, linux-* → Linux backend only, no RID → both. -->
+  <PropertyGroup>
+    <_SBDeployWin Condition="'$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('win'))">true</_SBDeployWin>
+    <_SBDeployLinux Condition="'$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('linux'))">true</_SBDeployLinux>
+  </PropertyGroup>
+
+  <Target Name="_SBDeployBackendsTo">
+    <Error Condition="'$(_SBBackendDir)' == ''" Text="_SBBackendDir is not set." />
+    <MSBuild Condition="'$(_SBDeployWin)' == 'true'" Projects="..\..\src\SwitchBot.Ble.Windows\SwitchBot.Ble.Windows.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(_SBBackendDir)" RemoveProperties="RuntimeIdentifier;SelfContained;SBDeployBackends" />
+    <MSBuild Condition="'$(_SBDeployLinux)' == 'true'" Projects="..\..\src\SwitchBot.Ble.Linux\SwitchBot.Ble.Linux.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(_SBBackendDir)" RemoveProperties="RuntimeIdentifier;SelfContained;SBDeployBackends" />
+  </Target>
+
+  <Target Name="DeployBleBackendsAfterBuild" AfterTargets="Build" Condition="'$(SBDeployBackends)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="_SBDeployBackendsTo" Properties="_SBBackendDir=$(TargetDir)" />
+  </Target>
+
+  <Target Name="DeployBleBackendsAfterPublish" AfterTargets="Publish" Condition="'$(SBDeployBackends)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="_SBDeployBackendsTo"
+             Properties="_SBBackendDir=$([System.IO.Path]::GetFullPath('$(PublishDir)'))" />
+  </Target>
+</Project>

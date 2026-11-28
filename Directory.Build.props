@@ -1,0 +1,12 @@
+<Project>
+  <!-- Common settings for all projects in Azemichi.ORiN3.Provider.SwitchBot.Meter.sln -->
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Version>1.0.0-beta.1</Version>
+    <!-- Lets SwitchBot.Ble.Windows (net8.0-windows10.0.19041.0) restore and build on Linux. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

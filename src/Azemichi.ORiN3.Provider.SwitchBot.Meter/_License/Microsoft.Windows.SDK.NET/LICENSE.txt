@@ -1,0 +1,1 @@
+Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll (Windows backend) are licensed under the Microsoft Windows SDK license: https://aka.ms/WinSDKLicenseURL

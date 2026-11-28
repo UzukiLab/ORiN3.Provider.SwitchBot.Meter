@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ORiN3-independent half of the provider (option parsing/validation, status bits, value and notification
+       building, scanner/meter runtime). The ORiN3 classes in Azemichi.ORiN3.Provider.SwitchBot.Meter are thin wrappers
+       over this assembly. Must NOT reference any ORiN3 / Design.ORiN3 / Message.ORiN3 package. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>SwitchBot.Meter.ProviderLogic</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwitchBot.Core\SwitchBot.Core.csproj" />
+    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+    <ProjectReference Include="..\SwitchBot.Ble.Loader\SwitchBot.Ble.Loader.csproj" />
+    <InternalsVisibleTo Include="Azemichi.ORiN3.Provider.SwitchBot.Meter.Tests" />
+  </ItemGroup>
+</Project>

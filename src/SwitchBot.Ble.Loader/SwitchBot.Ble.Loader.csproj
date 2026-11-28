@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Picks the OS backend at run time (設計書 2章 案A). References only the contract; the backends are
+       loaded from files next to this assembly. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>SwitchBot.Ble.Loader</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

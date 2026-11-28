@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" data-content_root="../../">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. エラーコード — SwitchBot Meter Provider 1.0.0-beta.1</title><style>
+body{font-family:'Segoe UI','Hiragino Sans','Noto Sans JP',Meiryo,sans-serif;margin:0;color:#222;line-height:1.6}
+nav{position:fixed;top:0;left:0;bottom:0;width:240px;background:#2c3e50;color:#fff;padding:16px;overflow:auto}
+nav a{color:#cfe3f7;text-decoration:none;display:block;margin:6px 0}
+nav .title{font-weight:bold;color:#fff;margin-bottom:12px}
+main{margin-left:272px;padding:24px 32px;max-width:1000px}
+table{border-collapse:collapse;margin:8px 0 16px}
+th,td{border:1px solid #bbb;padding:4px 8px;vertical-align:top}
+th{background:#eef2f6}
+code,pre{background:#f4f4f4;font-family:Consolas,monospace}
+pre{padding:8px;overflow:auto}
+h2{border-bottom:2px solid #2c3e50;padding-bottom:4px;margin-top:32px}
+.note{background:#fff8e1;border-left:4px solid #f0b400;padding:8px 12px}
+</style></head>
+<body><nav><div class="title"><a href="../../index.html" style="color:#fff">SwitchBot Meter Provider</a><br><small>1.0.0-beta.1</small></div><a href="../../_src/Chapter-1/1_Introduction.html">1. はじめに</a><a href="../../_src/Chapter-3/3_ClassReference.html">3. クラスリファレンス</a><a href="../../_src/Chapter-4/4_ErrorCode.html">4. エラーコード</a><a href="../../_src/Chapter-5/5_Appendix.html">5. 付録</a></nav>
+<main><h1>4. エラーコード</h1>
+<table><tr><th>ResultCode</th><th>内容</th><th>備考</th></tr>
+<tr><td><code>0x10100200</code></td><td>Bluetooth アダプターが使えない（存在しない／電源オフ／権限なし）</td><td>BluetoothController の ConnectAsync。メッセージに OS からの理由が入る</td></tr>
+<tr><td><code>0x10100201</code></td><td>スキャンの開始に失敗した</td><td>BluetoothController の ConnectAsync。対応外 OS、OS 別 DLL が無い、WinRT / BlueZ のエラー</td></tr>
+<tr><td><code>0x10100202</code></td><td>同じアダプターの BluetoothController がすでにある</td><td>BluetoothController の生成（Windows ではアダプター名にかかわらず2つ目）</td></tr>
+<tr><td><code>0x10100300</code></td><td>MAC Address の形式が不正</td><td>ThermoHygrometerController の生成</td></tr>
+<tr><td><code>0x10100301</code></td><td>同じ MAC アドレスの ThermoHygrometerController がすでにある</td><td>ThermoHygrometerController の生成</td></tr>
+</table><p>このほか、ORiN3 共通の ResultCode を使います。主なもの:</p><table><tr><th>ResultCode</th><th>名前</th><th>発生する場面</th></tr>
+<tr><td><code>0x10000600</code></td><td>JsonElementNotFound</td><td>必須の option（MAC Address）が無い</td></tr>
+<tr><td><code>0x10000601</code></td><td>JsonInvalidValue</td><td>option の型・列挙値が違う（例: "Temperature Unit":"celsius"）</td></tr>
+<tr><td><code>0x10000602</code></td><td>JsonInvalidValueRange</td><td>option の値が範囲外</td></tr>
+<tr><td><code>0x10000604</code></td><td>JsonUnknownValue</td><td>知らない option キー（大文字小文字違いを含む）</td></tr>
+<tr><td><code>0x10000605</code></td><td>JsonKeyDuplication</td><td>同じキーを2回指定</td></tr>
+<tr><td><code>0x10000701</code></td><td>UnmatchVersion</td><td>@Version が合わない（メジャー不一致、またはマイナーがプロバイダーのバージョンより大きい）</td></tr>
+<tr><td><code>0x10000A03</code></td><td>CommunicationNotConnected</td><td>Connect していない ThermoHygrometerController の Variable を読んだ</td></tr>
+<tr><td><code>0x10000A08</code></td><td>CommunicationAlreadyConnected</td><td>接続済みのコントローラーに ConnectAsync した</td></tr>
+<tr><td><code>0x10000206</code></td><td>NotASettableVariable</td><td>Variable に SetValueAsync した</td></tr>
+</table>
+</main></body></html>

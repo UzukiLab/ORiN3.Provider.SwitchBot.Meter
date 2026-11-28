@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja" data-content_root="../../">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. はじめに — SwitchBot Meter Provider 1.0.0-beta.1</title><style>
+body{font-family:'Segoe UI','Hiragino Sans','Noto Sans JP',Meiryo,sans-serif;margin:0;color:#222;line-height:1.6}
+nav{position:fixed;top:0;left:0;bottom:0;width:240px;background:#2c3e50;color:#fff;padding:16px;overflow:auto}
+nav a{color:#cfe3f7;text-decoration:none;display:block;margin:6px 0}
+nav .title{font-weight:bold;color:#fff;margin-bottom:12px}
+main{margin-left:272px;padding:24px 32px;max-width:1000px}
+table{border-collapse:collapse;margin:8px 0 16px}
+th,td{border:1px solid #bbb;padding:4px 8px;vertical-align:top}
+th{background:#eef2f6}
+code,pre{background:#f4f4f4;font-family:Consolas,monospace}
+pre{padding:8px;overflow:auto}
+h2{border-bottom:2px solid #2c3e50;padding-bottom:4px;margin-top:32px}
+.note{background:#fff8e1;border-left:4px solid #f0b400;padding:8px 12px}
+</style></head>
+<body><nav><div class="title"><a href="../../index.html" style="color:#fff">SwitchBot Meter Provider</a><br><small>1.0.0-beta.1</small></div><a href="../../_src/Chapter-1/1_Introduction.html">1. はじめに</a><a href="../../_src/Chapter-3/3_ClassReference.html">3. クラスリファレンス</a><a href="../../_src/Chapter-4/4_ErrorCode.html">4. エラーコード</a><a href="../../_src/Chapter-5/5_Appendix.html">5. 付録</a></nav>
+<main><h1>1. はじめに</h1>
+
+<h2>1.1 概要</h2>
+<p>本プロバイダーは<strong>データ収集</strong>だけを行います。しきい値による警報、履歴の保存・集計、グラフ表示などは上位アプリで行ってください。</p>
+<h2>1.2 全体構成</h2>
+<pre>Root（SwitchBot Meter Provider）
+ └─ BluetoothController（Bluetooth受信機。PCのBluetoothアダプター1つ）
+     ├─ DiscoveredDevicesVariable / DeviceStatusesVariable
+     ├─ UnknownDeviceDetectedEvent
+     └─ ThermoHygrometerController（温湿度計1台。"MAC Address" で指定）
+         ├─ TemperatureVariable / HumidityVariable / DewPointVariable / SaturationDeficitVariable / AbsoluteHumidityVariable
+         ├─ RssiVariable / LastReceivedVariable / IsAliveVariable / BatteryVariable / ModelVariable / SnapshotVariable
+         └─ MeasurementReceivedEvent / AliveChangedEvent</pre>
+<h2>1.3 動作環境</h2>
+<table><tr><th>項目</th><th>内容</th></tr>
+<tr><td>OS</td><td>Windows 10（1809以降）/ 11、Linux（Ubuntu、Raspberry Pi OS Arm64 など。BlueZ が必要）</td></tr>
+<tr><td>ランタイム</td><td>ORiN3 Runtime（.NET 8）</td></tr>
+<tr><td>Bluetooth</td><td>Bluetooth Low Energy に対応したアダプター</td></tr>
+</table>
+<h2>1.4 対応機種</h2>
+<table><tr><th>機種</th><th>機種バイト</th><th>対応</th></tr>
+<tr><td>Meter（温湿度計）</td><td>T</td><td>対応（実機確認済み）</td></tr>
+<tr><td>Indoor/Outdoor Thermo-Hygrometer（防水温湿度計）</td><td>w</td><td>対応（実機確認済み）</td></tr>
+<tr><td>Meter Plus（温湿度計プラス）</td><td>i</td><td>対応予定（同じ形式。実機未確認）</td></tr>
+<tr><td>Meter Pro（温湿度計Pro）</td><td>4</td><td>対応予定（実機未確認）</td></tr>
+<tr><td>Meter Pro CO2（CO2センサー）</td><td>5</td><td>温湿度のみ対応予定（実機未確認）</td></tr>
+</table>
+<p>ハブ類（Hub 2 / Hub 3 / Hub Mini Matter）は対象外です。</p>
+<h2>1.5 使い方の流れ</h2>
+<ol>
+<li>Root の CreateControllerAsync で BluetoothController を作り、ConnectAsync でスキャンを開始します。</li>
+<li>DiscoveredDevicesVariable で近くの温湿度計の MAC アドレス・機種・電波強度を確認します。</li>
+<li>BluetoothController の CreateControllerAsync で、MAC アドレスを指定して ThermoHygrometerController を作り、ConnectAsync します。</li>
+<li>Variable を作って値を読みます（または Event を作って Subscribe します）。</li>
+</ol>
+<pre>var bt = await root.CreateControllerAsync("Bluetooth", "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.BluetoothController, Azemichi.ORiN3.Provider.SwitchBot.Meter", "{\"@Version\":\"1.0.0\"}");
+await bt.ConnectAsync();
+var meter = await bt.CreateControllerAsync("Room", "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.ThermoHygrometerController, Azemichi.ORiN3.Provider.SwitchBot.Meter",
+    "{\"@Version\":\"1.0.0\",\"MAC Address\":\"C1:23:45:67:89:AB\"}");
+await meter.ConnectAsync();
+var temp = await meter.CreateVariableAsync&lt;double?&gt;("Temperature", "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.TemperatureVariable, Azemichi.ORiN3.Provider.SwitchBot.Meter", "{\"@Version\":\"1.0.0\"}");
+double? value = await temp.GetValueAsync();   // 途絶中・未受信は null</pre>
+<p class="note">"@Version" には "1.0.0" を指定します（ORiN3 の option の版。プロバイダーのバージョン 1.0.0-beta.1 とは別です。ORiN3.Provider.Core 1.1.3 は、メジャーが一致し、マイナーがプロバイダーのバージョン以下なら受け付けます）。option のキーと列挙値は大文字小文字を区別します。</p>
+
+</main></body></html>

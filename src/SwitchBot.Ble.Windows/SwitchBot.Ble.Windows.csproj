@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows backend: WinRT BluetoothLEAdvertisementWatcher. Builds on Linux with EnableWindowsTargeting
+       (set in Directory.Build.props); it only RUNS on Windows 10 1809+.
+       The WinRT dependent code is confined to WinRt/*.cs; everything else is OS neutral and unit tested
+       on Linux by SwitchBot.Ble.Tests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>SwitchBot.Ble.Windows</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+    <InternalsVisibleTo Include="SwitchBot.Ble.Tests" />
+  </ItemGroup>
+</Project>

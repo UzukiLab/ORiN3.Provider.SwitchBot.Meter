@@ -1,0 +1,10 @@
+<Project>
+  <!-- ORiN3.Provider.Core 1.1.3 brings ORiN3.Provider.Core.SourceGenerator (command argument factories, not used by
+       this provider). The analyzer needs Roslyn 4.12 but SDK 8.0.1xx ships 4.8 (CS9057), so drop it from compilation.
+       Its runtime DLL is still copied like in the official packages. -->
+  <Target Name="SBRemoveORiN3SourceGenerator" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'ORiN3.Provider.Core.SourceGenerator'" />
+    </ItemGroup>
+  </Target>
+</Project>

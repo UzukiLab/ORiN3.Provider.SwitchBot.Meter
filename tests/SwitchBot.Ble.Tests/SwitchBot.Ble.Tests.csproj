@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests of the BLE layer: Abstractions, Windows backend (pure parts + fake WinRT), Linux backend (pure parts,
+       fake bus, dbus-daemon integration), Loader and BleProbe helpers.
+       Targets net8.0-windows10.0.19041.0 so that it can reference SwitchBot.Ble.Windows; it still runs on Linux
+       because no test touches a WinRT type. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\SwitchBot.Ble.Windows\SwitchBot.Ble.Windows.csproj" />
+    <ProjectReference Include="..\..\src\SwitchBot.Ble.Linux\SwitchBot.Ble.Linux.csproj" />
+    <ProjectReference Include="..\..\src\SwitchBot.Ble.Loader\SwitchBot.Ble.Loader.csproj" />
+    <ProjectReference Include="..\..\tools\BleProbe\BleProbe.csproj" AdditionalProperties="SBDeployBackends=false" />
+    <Compile Include="..\TestShared\**\*.cs" LinkBase="TestShared" />
+  </ItemGroup>
+  <Import Project="..\TestShared\TestPackages.props" />
+</Project>

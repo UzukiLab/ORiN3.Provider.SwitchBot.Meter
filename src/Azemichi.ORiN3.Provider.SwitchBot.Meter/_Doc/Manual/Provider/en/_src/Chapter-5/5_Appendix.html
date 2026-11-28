@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja" data-content_root="../../">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. 付録 — SwitchBot Meter Provider 1.0.0-beta.1</title><style>
+body{font-family:'Segoe UI','Hiragino Sans','Noto Sans JP',Meiryo,sans-serif;margin:0;color:#222;line-height:1.6}
+nav{position:fixed;top:0;left:0;bottom:0;width:240px;background:#2c3e50;color:#fff;padding:16px;overflow:auto}
+nav a{color:#cfe3f7;text-decoration:none;display:block;margin:6px 0}
+nav .title{font-weight:bold;color:#fff;margin-bottom:12px}
+main{margin-left:272px;padding:24px 32px;max-width:1000px}
+table{border-collapse:collapse;margin:8px 0 16px}
+th,td{border:1px solid #bbb;padding:4px 8px;vertical-align:top}
+th{background:#eef2f6}
+code,pre{background:#f4f4f4;font-family:Consolas,monospace}
+pre{padding:8px;overflow:auto}
+h2{border-bottom:2px solid #2c3e50;padding-bottom:4px;margin-top:32px}
+.note{background:#fff8e1;border-left:4px solid #f0b400;padding:8px 12px}
+</style></head>
+<body><nav><div class="title"><a href="../../index.html" style="color:#fff">SwitchBot Meter Provider</a><br><small>1.0.0-beta.1</small></div><a href="../../_src/Chapter-1/1_Introduction.html">1. はじめに</a><a href="../../_src/Chapter-3/3_ClassReference.html">3. クラスリファレンス</a><a href="../../_src/Chapter-4/4_ErrorCode.html">4. エラーコード</a><a href="../../_src/Chapter-5/5_Appendix.html">5. 付録</a></nav>
+<main><h1>5. 付録</h1>
+
+<h2 id="mac">5.1 MAC アドレスの指定形式</h2>
+<p><code>MAC Address</code> の値だけは表記ゆれを受け付けます（キー名と他の列挙値は大文字小文字を区別します）。前後の空白は無視します。</p>
+<table><tr><th>形式</th><th>例</th></tr>
+<tr><td>コロン区切り</td><td><code>C1:23:45:67:89:AB</code></td></tr>
+<tr><td>ハイフン区切り</td><td><code>C1-23-45-67-89-AB</code></td></tr>
+<tr><td>区切りなし</td><td><code>C123456789AB</code></td></tr>
+<tr><td>小文字</td><td><code>c1:23:45:67:89:ab</code></td></tr>
+</table>
+<p>区切り文字の混在（<code>C1:23-45:67:89:AB</code>）や桁不足は 0x10100300 です。通知や一覧では常に大文字のコロン区切り（<code>C1:23:45:67:89:AB</code>）で返します。
+SwitchBot 温湿度計の MAC アドレスは SwitchBot アプリの機器情報、または DiscoveredDevicesVariable で確認できます。</p>
+
+<h2>5.2 受信間隔と途絶判定</h2>
+<ul>
+<li>温湿度計は約2秒ごとに広告を送ります。Linux（BlueZ）ではほぼそのまま受信できます。</li>
+<li><strong>Windows では受信間隔が数秒〜1分程度</strong>になります（OS がスキャンを間欠的に行うため。実測で最大64秒）。Stale Timeout Seconds の既定値（300秒）は、この間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。</li>
+<li>Stale Timeout Seconds の間に1回も受信できなければ「途絶」となり、温湿度系・RSSI・電池・機種は null になります（古い値を最新と誤認させないため）。LastReceived は最後の受信日時を返し続けます。</li>
+<li>電池残量と機種はスキャン応答（アクティブスキャン）でしか取れません。Windows では起動直後と Active Scan Interval Seconds ごと、および途絶からの復帰時に短時間アクティブスキャンを行います。</li>
+</ul>
+
+<h2>5.3 Variable が null になる条件</h2>
+<table><tr><th>状態</th><th>温湿度系・RSSI</th><th>電池・機種</th><th>LastReceived</th><th>IsAlive</th></tr>
+<tr><td>ThermoHygrometerController が未接続</td><td>読み取りエラー 0x10000A03</td><td>同左</td><td>同左</td><td>同左</td></tr>
+<tr><td>接続済み・一度も受信していない</td><td>null</td><td>null</td><td>null</td><td>false</td></tr>
+<tr><td>受信中</td><td>値</td><td>アクティブスキャンで取得済みなら値</td><td>値</td><td>true</td></tr>
+<tr><td>途絶（Stale Timeout Seconds 経過、または BluetoothController の Disconnect）</td><td>null</td><td>null</td><td>最後の受信日時</td><td>false</td></tr>
+<tr><td>途絶から受信再開</td><td>値</td><td>次のアクティブスキャンまで null</td><td>値</td><td>true</td></tr>
+</table>
+
+<h2>5.4 プロバイダーID</h2>
+<p><code>EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0</code></p>
+
+<h2>5.5 OSS ライセンス</h2>
+<p>同梱しているライブラリのライセンスは、プロバイダーのフォルダの <code>_License</code> を参照してください。</p>
+
+<h2>5.6 ORiN3 プロバイダー共通仕様マニュアル</h2>
+<p><a href="../../../../Common/en/index.html">ORiN3 プロバイダー共通仕様マニュアル</a>（ORiN3.Provider.Core に含まれ、パッケージに同梱）を参照してください。</p>
+
+</main></body></html>

@@ -67,6 +67,7 @@ dotnet pack  src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 | `tests/` | xUnit tests |
 | `tools/BleProbe` | Command-line BLE reception check |
 | `tools/ProviderSmokeTest` | Hardware check through a local ORiN3 Remote Engine |
+| `docs/` | [Architecture and class diagrams](docs/architecture.md) |
 
 ## License
 

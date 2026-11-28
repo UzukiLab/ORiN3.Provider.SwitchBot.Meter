@@ -2,7 +2,7 @@
 
 [日本語](#日本語) | English
 
-An **unofficial** [ORiN3](https://orin.jp/) provider that receives BLE advertisements from SwitchBot thermo-hygrometers
+A **third-party** [ORiN3](https://orin.jp/) provider that receives BLE advertisements from SwitchBot thermo-hygrometers
 (Meter series) with the PC's Bluetooth adapter and provides temperature, humidity, dew point, saturation deficit,
 absolute humidity, RSSI, battery level and model as ORiN3 Variables and Events.
 
@@ -79,7 +79,7 @@ assemblies are **not** under the MIT License. See [THIRD-PARTY-NOTICES.md](THIRD
 ## 日本語
 
 PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE 広告を受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
-RSSI・電池残量・機種を ORiN3 の Variable / Event として提供する**非公式**のプロバイダーです。
+RSSI・電池残量・機種を ORiN3 の Variable / Event として提供する**サードパーティ製**のプロバイダーです。
 
 > 個人プロジェクト「畦道（Azemichi）」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブとは関係ありません。
 

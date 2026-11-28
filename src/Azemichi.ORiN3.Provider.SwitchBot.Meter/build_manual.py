@@ -81,7 +81,7 @@ INDEX = f"""
 温度・湿度と、露点・飽差・絶対湿度などの計算値を ORiN3 の Variable / Event として提供するプロバイダーです。</p>
 <ul>{"".join(f'<li><a href="{p}">{html.escape(n)}</a></li>' for p, n in PAGES)}</ul>
 <p>プロバイダーID: {c(PROVIDER_ID)}　／　バージョン: {VERSION}</p>
-<p class="note">本プロバイダーは個人プロジェクト「畦道（Azemichi）」による<strong>非公式</strong>のプロバイダーです。SwitchBot社、ORiN協議会、デンソーウェーブとは関係ありません。</p>
+<p class="note">本プロバイダーは個人プロジェクト「畦道（Azemichi）」による<strong>サードパーティ製</strong>のプロバイダーです。SwitchBot社、ORiN協議会、デンソーウェーブとは関係ありません。</p>
 """
 
 CH1 = f"""

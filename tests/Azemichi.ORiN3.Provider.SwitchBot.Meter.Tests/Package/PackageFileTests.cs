@@ -221,15 +221,25 @@ public class PackageMetadataTests
     }
 
     [Fact]
-    public void 非公式であることと畦道プロジェクト名を説明とReadmeに明記()
+    public void サードパーティ製で各社と無関係であることと畦道プロジェクト名を明記_非公式とは書かない()
     {
-        var desc = Meta().Element(N + "description")!.Value;
-        Assert.Contains("Unofficial", desc);
-        Assert.Contains("Azemichi", desc);
-        var readme = Files.Read("Readme.md");
-        Assert.StartsWith("# Azemichi.ORiN3.Provider.SwitchBot.Meter", readme);
-        Assert.Contains("Unofficial", readme);
-        Assert.Contains("畦道", readme);
+        var root = Path.GetFullPath(Path.Combine(Files.ProjectDir, "..", ".."));
+        var texts = new Dictionary<string, string>
+        {
+            ["nuspec description"] = Meta().Element(N + "description")!.Value,
+            ["package Readme.md"] = Files.Read("Readme.md"),
+            ["repository README.md"] = File.ReadAllText(Path.Combine(root, "README.md")),
+            ["manual ja"] = Files.Read("_Doc/Manual/Provider/ja/index.html"),
+        };
+        foreach (var (name, t) in texts)
+        {
+            Assert.True(t.Contains("third-party", StringComparison.OrdinalIgnoreCase) || t.Contains("サードパーティ"), name);
+            Assert.True(t.Contains("Not affiliated") || t.Contains("関係ありません"), name);
+            Assert.True(t.Contains("Azemichi") || t.Contains("畦道"), name);
+            Assert.DoesNotContain("unofficial", t, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("非公式", t);
+        }
+        Assert.StartsWith("# Azemichi.ORiN3.Provider.SwitchBot.Meter", texts["package Readme.md"]);
     }
 
     [Fact]

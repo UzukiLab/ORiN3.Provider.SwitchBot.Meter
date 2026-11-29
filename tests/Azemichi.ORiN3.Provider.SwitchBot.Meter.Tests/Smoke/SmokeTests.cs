@@ -122,7 +122,9 @@ public class SmokeRunnerE2ETests
         while (!until.IsCompleted)
         {
             var src = host.Sources.Created.LastOrDefault(s => s.Options.AdapterName == adapter && s.IsRunning);
-            src?.Emit(adv());
+            // Build the advertisement only when a source is running: adv() may be stateful (the first call sends the
+            // scan response), and calling it before the controller has started would drop that advertisement.
+            if (src is not null) src.Emit(adv());
             await Task.Delay(100);
         }
     }
@@ -135,13 +137,10 @@ public class SmokeRunnerE2ETests
         var w = new StringWriter();
         var runner = new SmokeRunner(o, w);
         var run = runner.RunAsync(_host.Root, CancellationToken.None);
-        var first = true;
+        var n = 0;
         await EmitWhileAsync(_host, adapter, () =>
-        {
-            if (!first) return Adv.Measurement(Adv.T1, 21.3, 55, rssi: -58);
-            first = false;
-            return Adv.ScanResponse(Adv.T1, 'T', 96);
-        }, run);
+            // a scan response (model, battery) now and then, like a real meter during active scans
+            n++ % 10 == 0 ? Adv.ScanResponse(Adv.T1, 'T', 96) : Adv.Measurement(Adv.T1, 21.3, 55, rssi: -58), run);
         var output = w.ToString();
         Assert.Equal(0, await run);
         Assert.True(runner.MeasurementCount > 0, output);

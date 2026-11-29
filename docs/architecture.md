@@ -1,43 +1,43 @@
-# Architecture / 構成
+# 構成
 
-This page shows how the provider is put together, with class diagrams for each layer.
-Only the main types and members are drawn. Option records, event-args classes and small helpers are left out.
+このプロバイダーの構成を、レイヤーごとのクラス図で説明します。
+図には主な型とメンバーだけを載せ、オプションのレコード、イベント引数のクラス、小さな補助クラスは省いています。
 
-## 1. Layers / レイヤー
+## 1. レイヤー構成
 
 ```mermaid
 flowchart TB
-    subgraph ORiN3["ORiN3 layer (thin)  — Azemichi.ORiN3.Provider.SwitchBot.Meter"]
+    subgraph ORiN3["ORiN3 層（薄い層） — Azemichi.ORiN3.Provider.SwitchBot.Meter"]
         O3[Root / Controllers / Variables / Events]
     end
-    subgraph Logic["SwitchBot.Meter.ProviderLogic  (no ORiN3 dependency)"]
-        L[BluetoothScanner / MeterChannel / option parsing / result codes]
+    subgraph Logic["SwitchBot.Meter.ProviderLogic（ORiN3 に依存しない）"]
+        L["BluetoothScanner / MeterChannel / オプション解析 / 結果コード"]
     end
-    subgraph Core["SwitchBot.Core  (no ORiN3, no OS dependency)"]
-        C[MeterRegistry / MeterScanCoordinator / parser / psychrometrics]
+    subgraph Core["SwitchBot.Core（ORiN3 にも OS にも依存しない）"]
+        C["MeterRegistry / MeterScanCoordinator / 広告の解析 / 露点などの計算"]
     end
     subgraph Ble["SwitchBot.Ble.*"]
         A[Abstractions: IBleAdvertisementSource]
-        LD[Loader: picks the backend at run time]
+        LD["Loader: 実行時に OS 別の実装を選んで読み込む"]
         W[Windows: WinRT]
-        LX[Linux: BlueZ over D-Bus]
+        LX["Linux: BlueZ（D-Bus 経由）"]
     end
     ORICore[[ORiN3.Provider.Core 1.1.3<br/>DENSO WAVE]]
 
     O3 --> L --> C --> A
     L --> LD --> A
-    LD -. loads .-> W
-    LD -. loads .-> LX
+    LD -. 読み込み .-> W
+    LD -. 読み込み .-> LX
     W --> A
     LX --> A
     O3 --> ORICore
 ```
 
-- Only the ORiN3 layer references ORiN3.Provider.Core. Everything below it can be tested and reused without ORiN3.
-- The provider DLL does not reference the OS backends. `SwitchBot.Ble.Loader` loads `SwitchBot.Ble.Windows.dll`
-  or `SwitchBot.Ble.Linux.dll`, which sit next to it, at run time.
+- ORiN3.Provider.Core を参照しているのは ORiN3 層だけです。それより下の層は、ORiN3 なしでテストでき、他のアプリからも使えます。
+- プロバイダーの DLL は、OS 別の実装を直接参照していません。`SwitchBot.Ble.Loader` が、同じフォルダーにある
+  `SwitchBot.Ble.Windows.dll` か `SwitchBot.Ble.Linux.dll` を実行時に読み込みます。
 
-## 2. ORiN3 layer / ORiN3 レイヤー
+## 2. ORiN3 層
 
 ```mermaid
 classDiagram
@@ -110,28 +110,28 @@ classDiagram
     NotificationEventBase~TSource~ <|-- AliveChangedEvent
     NotificationEventBase~TSource~ <|-- UnknownDeviceDetectedEvent
 
-    SwitchBotMeterRootObject --> ProviderServices : creates once
-    SwitchBotMeterRootObject ..> BluetoothController : creates, passes ProviderServices as fromParent
-    BluetoothController ..> ProviderServices : uses
-    BluetoothController ..> ThermoHygrometerController : parent of
+    SwitchBotMeterRootObject --> ProviderServices : 1回だけ生成
+    SwitchBotMeterRootObject ..> BluetoothController : 生成し fromParent で ProviderServices を渡す
+    BluetoothController ..> ProviderServices : 使用
+    BluetoothController ..> ThermoHygrometerController : 親
     BluetoothController --> BluetoothScanner
     ThermoHygrometerController --> MeterChannel
-    MeterVariableBase~T~ --> MeterChannel : reads
-    BluetoothVariableBase --> BluetoothScanner : reads
-    MeasurementReceivedEvent --> MeterChannel : subscribes
-    AliveChangedEvent --> MeterChannel : subscribes
-    UnknownDeviceDetectedEvent --> BluetoothScanner : subscribes
+    MeterVariableBase~T~ --> MeterChannel : 値を読む
+    BluetoothVariableBase --> BluetoothScanner : 値を読む
+    MeasurementReceivedEvent --> MeterChannel : 購読
+    AliveChangedEvent --> MeterChannel : 購読
+    UnknownDeviceDetectedEvent --> BluetoothScanner : 購読
 ```
 
-- Each class only forwards ORiN3 calls to `BluetoothScanner` / `MeterChannel` and turns `MeterProviderException`
-  into ORiN3 result codes (`ProviderErrors`).
-- ORiN3.Provider.Core creates the O3 objects with their parameterless constructors, so constructor injection is not
-  available. Instead the root creates `ProviderServices` (BLE backend, adapter claims, scanner settings) once and
-  passes it to `BluetoothController` through ORiN3's `fromParent`; `BluetoothController` passes its
-  `BluetoothScanner` to its children the same way. The provider has no writable static state.
-- Tests derive from the root and override `CreateServices()` to use a fake BLE backend.
+- 各クラスは、ORiN3 からの呼び出しを `BluetoothScanner` / `MeterChannel` に渡すだけです。
+  `MeterProviderException` は ORiN3 の結果コードに変換します（`ProviderErrors`）。
+- ORiN3.Provider.Core は O3 オブジェクトを引数なしのコンストラクタで生成するため、コンストラクタで依存を渡すことはできません。
+  代わりに、ルートが `ProviderServices`（BLE 受信部品、アダプター管理、スキャン設定）を1回だけ作り、
+  ORiN3 の `fromParent` で `BluetoothController` に渡します。`BluetoothController` も同じ仕組みで、
+  自分の `BluetoothScanner` を子に渡します。プロバイダーには、書き換え可能な static の状態はありません。
+- テストでは、ルートを継承して `CreateServices()` を上書きし、偽の BLE 受信部品を使います。
 
-## 3. Provider logic and core / ロジックとコア
+## 3. ロジックとコア
 
 ```mermaid
 classDiagram
@@ -212,29 +212,29 @@ classDiagram
     BluetoothScanner --> MeterScanCoordinator
     BluetoothScanner "1" o-- "*" MeterChannel
     MeterChannel --> BluetoothScanner
-    MeterChannel ..> MeterValues : converts units
-    BluetoothScanner ..> Notifications : builds dictionaries
-    MeterScanCoordinator --> MeterRegistry : feeds advertisements
+    MeterChannel ..> MeterValues : 単位を変換
+    BluetoothScanner ..> Notifications : 通知の辞書を作る
+    MeterScanCoordinator --> MeterRegistry : 広告を渡す
     MeterScanCoordinator --> ActiveScanScheduler
     MeterRegistry ..> MeterAdvertisementParser
     MeterRegistry ..> Psychrometrics
-    MeterRegistry ..> MeterSnapshot : produces
-    Psychrometrics ..> DerivedValues : produces
+    MeterRegistry ..> MeterSnapshot : 生成
+    Psychrometrics ..> DerivedValues : 生成
 ```
 
-How one advertisement flows:
+広告1件を受信してから値になるまでの流れ:
 
-1. The OS backend raises `IBleAdvertisementSource.AdvertisementReceived`.
-2. `MeterScanCoordinator` passes it to `MeterRegistry.Process`.
-3. `MeterRegistry` parses it with `MeterAdvertisementParser`, computes dew point, saturation deficit and absolute
-   humidity with `Psychrometrics`, and raises `Received` / `AliveChanged` / `DiscoveryChanged`.
-4. `BluetoothScanner` sends the event to the matching `MeterChannel`. Unknown devices go to `UnknownDeviceDetected`.
-5. `MeterChannel` converts units (`MeterValues`) and raises its events. The ORiN3 Variables read from it.
+1. OS 別の実装が `IBleAdvertisementSource.AdvertisementReceived` を発生させる。
+2. `MeterScanCoordinator` が、それを `MeterRegistry.Process` に渡す。
+3. `MeterRegistry` が `MeterAdvertisementParser` で解析し、`Psychrometrics` で露点・飽差・絶対湿度を計算して、
+   `Received` / `AliveChanged` / `DiscoveryChanged` を発生させる。
+4. `BluetoothScanner` が、該当する `MeterChannel` にイベントを渡す。登録されていない機器は `UnknownDeviceDetected` になる。
+5. `MeterChannel` が単位を変換し（`MeterValues`）、自分のイベントを発生させる。ORiN3 の Variable は、ここから値を読む。
 
-`MeterRegistry.Tick()` runs periodically and detects lost meters (Stale Timeout Seconds).
-`ActiveScanScheduler` decides when to switch to a short active scan to read battery and model (Windows).
+`MeterRegistry.Tick()` は定期的に動き、受信が途絶えた温湿度計を検出します（オプション「Stale Timeout Seconds」）。
+`ActiveScanScheduler` は、電池残量と機種を読むために短いアクティブスキャンへ切り替えるタイミングを決めます（Windows）。
 
-## 4. BLE layer / BLE レイヤー
+## 4. BLE 層
 
 ```mermaid
 classDiagram
@@ -301,12 +301,12 @@ classDiagram
     IBleAdvertisementSource <|.. SupervisedBleSource
     SupervisedBleSource <|-- WinRtBleSource
     SupervisedBleSource <|-- BlueZBleSource
-    SupervisedBleSource ..> IBleSessionSink : gives to session
-    SupervisedBleSource --> RetryBackoff : restarts after errors
+    SupervisedBleSource ..> IBleSessionSink : セッションに渡す
+    SupervisedBleSource --> RetryBackoff : エラー後に再起動
     IBleSessionSink ..> BleAdvertisement
 
     WinRtBleSource --> IWinBleRuntime
-    IWinBleRuntime ..> IAdvertisementWatcher : creates
+    IWinBleRuntime ..> IAdvertisementWatcher : 生成
     WinRtBleSource ..> WinRtReportMapper
 
     BlueZBleSource --> IBlueZBus
@@ -314,12 +314,12 @@ classDiagram
 
     IBleAdvertisementSourceFactory <|.. WindowsBleSourceFactory
     IBleAdvertisementSourceFactory <|.. LinuxBleSourceFactory
-    BleBackendLoader ..> IBleAdvertisementSourceFactory : loads by reflection
+    BleBackendLoader ..> IBleAdvertisementSourceFactory : リフレクションで読み込み
 ```
 
-- `SupervisedBleSource` owns the common loop: start, wait for the adapter, restart with backoff after an error, and
-  switch between passive and active scans. Each OS backend only implements one scan session (`RunSessionAsync`).
-- `IWinBleRuntime` / `IAdvertisementWatcher` (Windows) and `IBlueZBus` (Linux) wrap the OS APIs, so that the
-  backends can be tested without Bluetooth hardware.
-- Both factories are named `BleSourceFactory` in the code, one in each backend assembly. They are drawn here as
-  `WindowsBleSourceFactory` / `LinuxBleSourceFactory`.
+- `SupervisedBleSource` は共通の制御ループを持ちます。開始、アダプターの待機、エラー後の段階的な再起動、
+  パッシブスキャンとアクティブスキャンの切り替えです。OS 別の実装は、スキャン1回分の処理（`RunSessionAsync`）だけを実装します。
+- `IWinBleRuntime` / `IAdvertisementWatcher`（Windows）と `IBlueZBus`（Linux）は OS の API を包んだもので、
+  Bluetooth のない環境でも OS 別の実装をテストできるようにしています。
+- 2つのファクトリーは、コード上はどちらも `BleSourceFactory` という名前で、それぞれの DLL に入っています。
+  図では区別のため `WindowsBleSourceFactory` / `LinuxBleSourceFactory` と書いています。

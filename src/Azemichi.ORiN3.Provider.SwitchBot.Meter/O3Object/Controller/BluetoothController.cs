@@ -21,9 +21,11 @@ public class BluetoothController : ControllerBase
     protected override async Task OnInitializingAsync(JsonElement option, bool needVersionCheck, object? fromParent, CancellationToken token)
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
+        var services = fromParent as ProviderServices
+            ?? throw new InvalidOperationException("BluetoothController must be created directly under the provider's root object.");
         var options = ProviderErrors.Run(() => BluetoothControllerOptions.Parse(option));
-        _adapterClaim = ProviderErrors.Run(() => ProviderRuntime.AdapterClaims.Claim(options.AdapterName));
-        _scanner = new BluetoothScanner(options, ProviderRuntime.SourceProvider, ProviderRuntime.ScannerSettings());
+        _adapterClaim = ProviderErrors.Run(() => services.AdapterClaims.Claim(options.AdapterName));
+        _scanner = new BluetoothScanner(options, services.SourceProvider, services.ScannerSettings());
     }
 
     protected override async Task OnOpeningAsync(JsonElement rootElement, IDictionary<string, object?> argument, CancellationToken token)

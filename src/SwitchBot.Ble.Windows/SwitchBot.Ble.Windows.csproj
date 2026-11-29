@@ -12,7 +12,10 @@
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" />
+    <!-- PublishDir is passed as a global property when the provider / BleProbe publish this backend next to themselves.
+         Removing it here keeps SwitchBot.Ble.Abstractions a single build instance (otherwise two parallel builds
+         write the same bin folder and dotnet test without a prior build fails with a file lock). -->
+    <ProjectReference Include="..\SwitchBot.Ble.Abstractions\SwitchBot.Ble.Abstractions.csproj" GlobalPropertiesToRemove="PublishDir" />
     <InternalsVisibleTo Include="SwitchBot.Ble.Tests" />
   </ItemGroup>
 </Project>

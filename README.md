@@ -51,8 +51,7 @@ orin3.remoteengine prov install <path>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1
 Requires the .NET 8 SDK. The Windows backend can be built on Linux (`EnableWindowsTargeting`).
 
 ```
-dotnet build Azemichi.ORiN3.Provider.SwitchBot.Meter.sln
-dotnet test  Azemichi.ORiN3.Provider.SwitchBot.Meter.sln --no-build
+dotnet test Azemichi.ORiN3.Provider.SwitchBot.Meter.sln
 dotnet pack  src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
 

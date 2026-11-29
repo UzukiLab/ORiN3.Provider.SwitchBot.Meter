@@ -55,7 +55,16 @@ classDiagram
         <<ORiN3.Provider.Core>>
     }
 
-    class SwitchBotMeterRootObject
+    class SwitchBotMeterRootObject {
+        ~Services ProviderServices
+        ~CreateServices() ProviderServices
+    }
+    class ProviderServices {
+        <<record>>
+        +SourceProvider IBleSourceProvider
+        +AdapterClaims AdapterClaims
+        +ScannerSettings Func~BluetoothScannerSettings~
+    }
     class BluetoothController {
         -BluetoothScanner _scanner
         -IDisposable _adapterClaim
@@ -101,7 +110,9 @@ classDiagram
     NotificationEventBase~TSource~ <|-- AliveChangedEvent
     NotificationEventBase~TSource~ <|-- UnknownDeviceDetectedEvent
 
-    SwitchBotMeterRootObject ..> BluetoothController : creates
+    SwitchBotMeterRootObject --> ProviderServices : creates once
+    SwitchBotMeterRootObject ..> BluetoothController : creates, passes ProviderServices as fromParent
+    BluetoothController ..> ProviderServices : uses
     BluetoothController ..> ThermoHygrometerController : parent of
     BluetoothController --> BluetoothScanner
     ThermoHygrometerController --> MeterChannel
@@ -114,7 +125,11 @@ classDiagram
 
 - Each class only forwards ORiN3 calls to `BluetoothScanner` / `MeterChannel` and turns `MeterProviderException`
   into ORiN3 result codes (`ProviderErrors`).
-- `ProviderRuntime` holds the `IBleSourceProvider` and the scanner settings. Tests replace them with fakes.
+- ORiN3.Provider.Core creates the O3 objects with their parameterless constructors, so constructor injection is not
+  available. Instead the root creates `ProviderServices` (BLE backend, adapter claims, scanner settings) once and
+  passes it to `BluetoothController` through ORiN3's `fromParent`; `BluetoothController` passes its
+  `BluetoothScanner` to its children the same way. The provider has no writable static state.
+- Tests derive from the root and override `CreateServices()` to use a fake BLE backend.
 
 ## 3. Provider logic and core / ロジックとコア
 

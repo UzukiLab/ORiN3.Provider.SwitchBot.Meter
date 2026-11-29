@@ -16,7 +16,7 @@ namespace Azemichi.ORiN3.Provider.SwitchBot.Meter.Tests.Provider;
 /// <summary>
 /// Runs the real provider (AspNetCoreInitHelper + Kestrel gRPC, exactly like Program.cs) in the test process and
 /// attaches the official C# client (Message.Client.ORiN3.Provider) to it. The BLE backend is replaced by
-/// <see cref="FakeSourceProvider"/> through <see cref="ProviderRuntime"/>. One host per test run.
+/// <see cref="FakeSourceProvider"/> through <see cref="TestRootObject"/>. One host per test run.
 /// </summary>
 public sealed class ProviderHost : IAsyncLifetime
 {
@@ -41,8 +41,8 @@ public sealed class ProviderHost : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        ProviderRuntime.SourceProvider = Sources;
-        ProviderRuntime.ScannerSettings = () => new BluetoothScannerSettings { TickInterval = TimeSpan.FromMilliseconds(100) };
+        TestProviderServices.Current = new ProviderServices(
+            Sources, AdapterClaims.Shared, () => new BluetoothScannerSettings { TickInterval = TimeSpan.FromMilliseconds(100) });
 
         int port = FreePort();
         var arg = JsonSerializer.Serialize(new
@@ -133,6 +133,19 @@ public class TestRootObject : SwitchBotMeterRootObject
         LicenseCheckEnabled = false;
         AuthorityCheckEnabled = false;
     }
+
+    internal override ProviderServices CreateServices() => TestProviderServices.Current ?? base.CreateServices();
+}
+
+/// <summary>
+/// Services for <see cref="TestRootObject"/>, set by <see cref="ProviderHost"/> before the host starts
+/// (ORiN3.Provider.Core creates the root itself). Kept outside TestRootObject on purpose: touching TestRootObject
+/// before AspNetCoreInitHelper.Execute runs its static constructor too early and the provider does not start.
+/// The static stays on the test side; the provider itself has none.
+/// </summary>
+internal static class TestProviderServices
+{
+    public static ProviderServices? Current { get; set; }
 }
 
 [CollectionDefinition(Name)]

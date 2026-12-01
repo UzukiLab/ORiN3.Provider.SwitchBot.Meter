@@ -2,7 +2,7 @@
 
 日本語 | [English](README.en.md)
 
-PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE 広告を受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
+PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE アドバタイズを受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
 RSSI・電池残量・機種を [ORiN3](https://orin.jp/) の Variable / Event として提供する**サードパーティ製**のプロバイダーです。
 
 > 個人プロジェクト「畦道（Azemichi）」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブとは関係ありません。
@@ -69,7 +69,7 @@ dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 
 | フォルダー | 内容 |
 |---|---|
-| `src/SwitchBot.Core` | SwitchBot の広告の解析と、露点などの計算（ORiN3 に依存しない） |
+| `src/SwitchBot.Core` | SwitchBot のアドバタイズの解析と、露点などの計算（ORiN3 に依存しない） |
 | `src/SwitchBot.Ble.*` | BLE 受信：抽象、Windows（WinRT）、Linux（D-Bus 経由の BlueZ）、実行時の読み込み |
 | `src/SwitchBot.Meter.ProviderLogic` | ORiN3 に依存しないプロバイダーのロジック |
 | `src/Azemichi.ORiN3.Provider.SwitchBot.Meter` | ORiN3 層（薄い層）、`.orin3providerconfig`、マニュアル、パッケージ定義 |

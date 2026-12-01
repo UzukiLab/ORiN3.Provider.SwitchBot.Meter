@@ -31,7 +31,7 @@ SwitchBot 温湿度計の MAC アドレスは SwitchBot アプリの機器情報
 
 <h2>5.2 受信間隔と途絶判定</h2>
 <ul>
-<li>温湿度計は約2秒ごとに広告を送ります。Linux（BlueZ）ではほぼそのまま受信できます。</li>
+<li>温湿度計は約2秒ごとにアドバタイズを送ります。Linux（BlueZ）ではほぼそのまま受信できます。</li>
 <li><strong>Windows では受信間隔が数秒〜1分程度</strong>になります（OS がスキャンを間欠的に行うため。実測で最大64秒）。Stale Timeout Seconds の既定値（300秒）は、この間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。</li>
 <li>Stale Timeout Seconds の間に1回も受信できなければ「途絶」となり、温湿度系・RSSI・電池・機種は null になります（古い値を最新と誤認させないため）。LastReceived は最後の受信日時を返し続けます。</li>
 <li>電池残量と機種はスキャン応答（アクティブスキャン）でしか取れません。Windows では起動直後と Active Scan Interval Seconds ごと、および途絶からの復帰時に短時間アクティブスキャンを行います。</li>

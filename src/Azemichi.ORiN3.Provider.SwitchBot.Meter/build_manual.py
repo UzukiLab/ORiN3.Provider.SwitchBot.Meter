@@ -77,7 +77,7 @@ def write(base, rel, title, body):
 
 
 INDEX = f"""
-<p>SwitchBot温湿度計（Meterシリーズ）の Bluetooth Low Energy 広告を PC の Bluetooth で直接受信し、
+<p>SwitchBot温湿度計（Meterシリーズ）の Bluetooth Low Energy のアドバタイズを PC の Bluetooth で直接受信し、
 温度・湿度と、露点・飽差・絶対湿度などの計算値を ORiN3 の Variable / Event として提供するプロバイダーです。</p>
 <ul>{"".join(f'<li><a href="{p}">{html.escape(n)}</a></li>' for p, n in PAGES)}</ul>
 <p>プロバイダーID: {c(PROVIDER_ID)}　／　バージョン: {VERSION}</p>
@@ -159,7 +159,7 @@ VARS = table(["クラス", "orin3ObjectType / C# の型", "単位・内容", "�
     ["DewPointVariable", "NullableDouble / double?", "露点（Temperature Unit）", "null"],
     ["SaturationDeficitVariable", "NullableDouble / double?", "飽差（Saturation Deficit Unit: g/m3 または kPa）", "null"],
     ["AbsoluteHumidityVariable", "NullableDouble / double?", "絶対湿度 g/m3", "null"],
-    ["RssiVariable", "NullableInt32 / int?", "最後に受信した広告の RSSI（dBm）", "null"],
+    ["RssiVariable", "NullableInt32 / int?", "最後に受信したアドバタイズの RSSI（dBm）", "null"],
     ["LastReceivedVariable", "NullableDateTime / DateTime?", "最後に温湿度を受信した日時（UTC）", "最後の受信日時（未受信は null）"],
     ["IsAliveVariable", "Bool / bool", "Stale Timeout Seconds 以内に受信していれば true", "false"],
     ["BatteryVariable", "NullableInt32 / int?", "電池残量 %（アクティブスキャンで取得。読んでもスキャンは起きない）", "null（受信再開後も次の取得まで null）"],
@@ -207,7 +207,7 @@ CH3 = f"""
 
 <h2 id="bt">3.3 BluetoothController</h2>
 <p>PC の Bluetooth アダプター1つを表します。<strong>ConnectAsync = スキャン開始、DisconnectAsync = スキャン停止</strong>。OpenAsync / CloseAsync は同じ動作です。
-受信した広告を MAC アドレスで ThermoHygrometerController に振り分けます。1つのアダプターに BluetoothController は1つだけ作れます。</p>
+受信したアドバタイズを MAC アドレスで ThermoHygrometerController に振り分けます。1つのアダプターに BluetoothController は1つだけ作れます。</p>
 <p>スキャン方式: Windows は普段パッシブで、定期的に短時間アクティブ（電池残量・機種の取得用）。途絶から復帰した温湿度計を検知したときも短時間アクティブにします。Linux は常時アクティブです。</p>
 <h3>生成オプション</h3>
 {OPT_BT}
@@ -251,7 +251,7 @@ ThermoHygrometerController が Connect されていないときの GetValueAsync
 <h2 id="event">3.7 Event</h2>
 <p>生成オプションは {c("@Version")} のみ。Subscribe / Unsubscribe の使い方は ORiN3 プロバイダー共通仕様マニュアルを参照してください。通知の Dictionary のキーは空白なしの Pascal ケースです。日時は UTC です。</p>
 <h3>MeasurementReceivedEvent（ThermoHygrometerController 配下）</h3>
-<p>Connect 中、温湿度を含む広告を受信するたびに通知します（スキャン応答だけの受信では通知しません）。電池・機種は含みません。</p>
+<p>Connect 中、温湿度を含むアドバタイズを受信するたびに通知します（スキャン応答だけの受信では通知しません）。電池・機種は含みません。</p>
 <p class="note">Windows では OS がスキャンを間欠的に行うため、通知間隔は<strong>数秒〜1分程度</strong>になります（実測で最大64秒）。Linux ではおよそ2秒に1回です。</p>
 {EV_MR}
 <h3>AliveChangedEvent（ThermoHygrometerController 配下）</h3>
@@ -294,7 +294,7 @@ SwitchBot 温湿度計の MAC アドレスは SwitchBot アプリの機器情報
 
 <h2>5.2 受信間隔と途絶判定</h2>
 <ul>
-<li>温湿度計は約2秒ごとに広告を送ります。Linux（BlueZ）ではほぼそのまま受信できます。</li>
+<li>温湿度計は約2秒ごとにアドバタイズを送ります。Linux（BlueZ）ではほぼそのまま受信できます。</li>
 <li><strong>Windows では受信間隔が数秒〜1分程度</strong>になります（OS がスキャンを間欠的に行うため。実測で最大64秒）。Stale Timeout Seconds の既定値（300秒）は、この間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。</li>
 <li>Stale Timeout Seconds の間に1回も受信できなければ「途絶」となり、温湿度系・RSSI・電池・機種は null になります（古い値を最新と誤認させないため）。LastReceived は最後の受信日時を返し続けます。</li>
 <li>電池残量と機種はスキャン応答（アクティブスキャン）でしか取れません。Windows では起動直後と Active Scan Interval Seconds ごと、および途絶からの復帰時に短時間アクティブスキャンを行います。</li>

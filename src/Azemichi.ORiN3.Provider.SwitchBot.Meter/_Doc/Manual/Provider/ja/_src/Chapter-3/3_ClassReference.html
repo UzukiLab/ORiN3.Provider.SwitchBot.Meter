@@ -34,7 +34,7 @@ h2{border-bottom:2px solid #2c3e50;padding-bottom:4px;margin-top:32px}
 
 <h2 id="bt">3.3 BluetoothController</h2>
 <p>PC の Bluetooth アダプター1つを表します。<strong>ConnectAsync = スキャン開始、DisconnectAsync = スキャン停止</strong>。OpenAsync / CloseAsync は同じ動作です。
-受信した広告を MAC アドレスで ThermoHygrometerController に振り分けます。1つのアダプターに BluetoothController は1つだけ作れます。</p>
+受信したアドバタイズを MAC アドレスで ThermoHygrometerController に振り分けます。1つのアダプターに BluetoothController は1つだけ作れます。</p>
 <p>スキャン方式: Windows は普段パッシブで、定期的に短時間アクティブ（電池残量・機種の取得用）。途絶から復帰した温湿度計を検知したときも短時間アクティブにします。Linux は常時アクティブです。</p>
 <h3>生成オプション</h3>
 <table><tr><th>Key</th><th>型</th><th>必須</th><th>説明</th><th>値範囲</th><th>デフォルト値</th></tr>
@@ -94,7 +94,7 @@ ThermoHygrometerController が Connect されていないときの GetValueAsync
 <tr><td>DewPointVariable</td><td>NullableDouble / double?</td><td>露点（Temperature Unit）</td><td>null</td></tr>
 <tr><td>SaturationDeficitVariable</td><td>NullableDouble / double?</td><td>飽差（Saturation Deficit Unit: g/m3 または kPa）</td><td>null</td></tr>
 <tr><td>AbsoluteHumidityVariable</td><td>NullableDouble / double?</td><td>絶対湿度 g/m3</td><td>null</td></tr>
-<tr><td>RssiVariable</td><td>NullableInt32 / int?</td><td>最後に受信した広告の RSSI（dBm）</td><td>null</td></tr>
+<tr><td>RssiVariable</td><td>NullableInt32 / int?</td><td>最後に受信したアドバタイズの RSSI（dBm）</td><td>null</td></tr>
 <tr><td>LastReceivedVariable</td><td>NullableDateTime / DateTime?</td><td>最後に温湿度を受信した日時（UTC）</td><td>最後の受信日時（未受信は null）</td></tr>
 <tr><td>IsAliveVariable</td><td>Bool / bool</td><td>Stale Timeout Seconds 以内に受信していれば true</td><td>false</td></tr>
 <tr><td>BatteryVariable</td><td>NullableInt32 / int?</td><td>電池残量 %（アクティブスキャンで取得。読んでもスキャンは起きない）</td><td>null（受信再開後も次の取得まで null）</td></tr>
@@ -125,7 +125,7 @@ ThermoHygrometerController が Connect されていないときの GetValueAsync
 <h2 id="event">3.7 Event</h2>
 <p>生成オプションは <code>@Version</code> のみ。Subscribe / Unsubscribe の使い方は ORiN3 プロバイダー共通仕様マニュアルを参照してください。通知の Dictionary のキーは空白なしの Pascal ケースです。日時は UTC です。</p>
 <h3>MeasurementReceivedEvent（ThermoHygrometerController 配下）</h3>
-<p>Connect 中、温湿度を含む広告を受信するたびに通知します（スキャン応答だけの受信では通知しません）。電池・機種は含みません。</p>
+<p>Connect 中、温湿度を含むアドバタイズを受信するたびに通知します（スキャン応答だけの受信では通知しません）。電池・機種は含みません。</p>
 <p class="note">Windows では OS がスキャンを間欠的に行うため、通知間隔は<strong>数秒〜1分程度</strong>になります（実測で最大64秒）。Linux ではおよそ2秒に1回です。</p>
 <table><tr><th>Key</th><th>型</th><th>null許容</th><th>説明</th></tr>
 <tr><td>Time</td><td>DateTime</td><td></td><td>受信日時（UTC）</td></tr>

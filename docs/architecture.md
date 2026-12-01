@@ -14,7 +14,7 @@ flowchart TB
         L["BluetoothScanner / MeterChannel / オプション解析 / 結果コード"]
     end
     subgraph Core["SwitchBot.Core（ORiN3 にも OS にも依存しない）"]
-        C["MeterRegistry / MeterScanCoordinator / 広告の解析 / 露点などの計算"]
+        C["MeterRegistry / MeterScanCoordinator / アドバタイズの解析 / 露点などの計算"]
     end
     subgraph Ble["SwitchBot.Ble.*"]
         A[Abstractions: IBleAdvertisementSource]
@@ -214,7 +214,7 @@ classDiagram
     MeterChannel --> BluetoothScanner
     MeterChannel ..> MeterValues : 単位を変換
     BluetoothScanner ..> Notifications : 通知の辞書を作る
-    MeterScanCoordinator --> MeterRegistry : 広告を渡す
+    MeterScanCoordinator --> MeterRegistry : アドバタイズを渡す
     MeterScanCoordinator --> ActiveScanScheduler
     MeterRegistry ..> MeterAdvertisementParser
     MeterRegistry ..> Psychrometrics
@@ -222,7 +222,7 @@ classDiagram
     Psychrometrics ..> DerivedValues : 生成
 ```
 
-広告1件を受信してから値になるまでの流れ:
+アドバタイズ1件を受信してから値になるまでの流れ:
 
 1. OS 別の実装が `IBleAdvertisementSource.AdvertisementReceived` を発生させる。
 2. `MeterScanCoordinator` が、それを `MeterRegistry.Process` に渡す。

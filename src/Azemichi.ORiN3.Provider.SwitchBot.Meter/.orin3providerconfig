@@ -13,7 +13,7 @@
   "author": "Hirota Touma",
   "comment": {
     "default": "A provider that receives SwitchBot thermo-hygrometer (Meter series) advertisements with the PC's Bluetooth and provides temperature, humidity and derived values.",
-    "ja-JP": "PCのBluetoothでSwitchBot温湿度計（Meterシリーズ）の広告を受信し、温度・湿度と露点・飽差などの計算値を提供するプロバイダです。"
+    "ja-JP": "PCのBluetoothでSwitchBot温湿度計（Meterシリーズ）のアドバタイズを受信し、温度・湿度と露点・飽差などの計算値を提供するプロバイダです。"
   },
   "classInfos": [
     {
@@ -23,7 +23,7 @@
       "typeName": "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.BluetoothController, Azemichi.ORiN3.Provider.SwitchBot.Meter",
       "comment": {
         "default": "Bluetooth receiver (one Bluetooth adapter of this PC). ConnectAsync starts scanning for SwitchBot Meter advertisements and DisconnectAsync stops it.",
-        "ja-JP": "Bluetooth受信機（このPCのBluetoothアダプター1つ）です。ConnectAsyncでSwitchBot温湿度計の広告の受信（スキャン）を開始し、DisconnectAsyncで停止します。"
+        "ja-JP": "Bluetooth受信機（このPCのBluetoothアダプター1つ）です。ConnectAsyncでSwitchBot温湿度計のアドバタイズの受信（スキャン）を開始し、DisconnectAsyncで停止します。"
       },
       "parents": [
         "Root"
@@ -209,7 +209,7 @@
       "typeName": "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.RssiVariable, Azemichi.ORiN3.Provider.SwitchBot.Meter",
       "comment": {
         "default": "RSSI of the last advertisement (dBm). null while lost.",
-        "ja-JP": "最後に受信した広告のRSSI（dBm）。途絶中・未受信は null。"
+        "ja-JP": "最後に受信したアドバタイズのRSSI（dBm）。途絶中・未受信は null。"
       },
       "parents": [
         "B85E275E-4FDA-48AF-8E71-843390EDB331"

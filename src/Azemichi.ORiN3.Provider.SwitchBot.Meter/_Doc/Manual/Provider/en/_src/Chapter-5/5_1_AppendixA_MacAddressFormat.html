@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1. MACアドレスの指定フォーマット &mdash; SwitchBot Meter Provider</title>
+  <style>
+.template-tag{font-weight:bold;margin-top:1em}
+table.docutils{border-collapse:collapse}
+table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;vertical-align:top}
+</style>
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Ref_theme.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Custom.css" />
+  <style>.wy-side-nav-search>a,.wy-side-nav-search>div.version{color:#1D253E}</style>
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../../index.html" class="icon icon-home">SwitchBot Meter Provider</a>
+          <div class="version">1.0.0-beta.1</div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Navigation menu">
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-1/1_Introduction.html">1. はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">セットアップ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-2/2_SetupForApplicationDevelopment.html">1. セットアップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">クラスリファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_1_ClassReference.html">1. クラスリファレンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_2_SwitchBotMeterRootObjectClass.html">2. SwitchBotMeterRootObjectクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_3_BluetoothControllerClass.html">3. BluetoothControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_4_ThermoHygrometerControllerClass.html">4. ThermoHygrometerControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_5_TemperatureVariableClass.html">5. TemperatureVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_6_HumidityVariableClass.html">6. HumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_7_DewPointVariableClass.html">7. DewPointVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_8_SaturationDeficitVariableClass.html">8. SaturationDeficitVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_9_AbsoluteHumidityVariableClass.html">9. AbsoluteHumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_10_RssiVariableClass.html">10. RssiVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_11_LastReceivedVariableClass.html">11. LastReceivedVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_12_IsAliveVariableClass.html">12. IsAliveVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_13_BatteryVariableClass.html">13. BatteryVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_14_ModelVariableClass.html">14. ModelVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_15_SnapshotVariableClass.html">15. SnapshotVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_16_DiscoveredDevicesVariableClass.html">16. DiscoveredDevicesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_17_DeviceStatusesVariableClass.html">17. DeviceStatusesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_18_MeasurementReceivedEventClass.html">18. MeasurementReceivedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_19_AliveChangedEventClass.html">19. AliveChangedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_20_UnknownDeviceDetectedEventClass.html">20. UnknownDeviceDetectedEventクラス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">プロバイダーエラーコード</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html">1. SwitchBot Meterプロバイダーエラーコード</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. MACアドレスの指定フォーマット</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="5_2_AppendixB_ReceptionAndStaleDetection.html">2. 受信間隔と途絶判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_3_AppendixC_ProviderStateTransition.html">3. プロバイダーの状態遷移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_4_AppendixD_AboutBitFlags.html">4. ステータスのビットフラグについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_5_AppendixE_Formulas.html">5. 計算値の計算式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_6_AppendixF_ProviderId.html">6. ProviderID</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_7_AppendixG_OSSLicenses.html">7. OSSライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ManualLicenses.html">8. ドキュメント内使用ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CommonManual.html">9. ORiN3プロバイダー共通仕様マニュアル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">改訂履歴</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ReleaseNoteLink.html">1. プロバイダー改訂履歴</a></li>
+</ul>
+        </div>
+      </div>
+    </nav>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Mobile navigation menu"><a href="../../index.html">SwitchBot Meter Provider</a></nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+              <li class="breadcrumb-item active">1. MACアドレスの指定フォーマット</li>
+            </ul>
+            <div class="rst-breadcrumbs-buttons" role="navigation"><a href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html" class="btn btn-neutral float-left" title="1. SwitchBot Meterプロバイダーエラーコード" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="5_2_AppendixB_ReceptionAndStaleDetection.html" class="btn btn-neutral float-right" title="2. 受信間隔と途絶判定" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+          </div>
+          <div role="main" class="document">
+            <div itemprop="articleBody">
+<section>
+<span id="link-mac"></span><h1><span class="section-number">1. </span>MACアドレスの指定フォーマット</h1>
+<p>ThermoHygrometerController の JSON オプション <code class="docutils literal notranslate"><span class="pre">MAC Address</span></code> には、以下の形式で MAC アドレスを指定できます。前後の空白は無視します。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>形式</p></th><th class="head"><p>例</p></th></tr></thead><tbody><tr class="row-even"><td><p>コロン区切り</p></td><td><p><code class="docutils literal notranslate"><span class="pre">C1:23:45:67:89:AB</span></code></p></td></tr><tr class="row-odd"><td><p>ハイフン区切り</p></td><td><p><code class="docutils literal notranslate"><span class="pre">C1-23-45-67-89-AB</span></code></p></td></tr><tr class="row-even"><td><p>区切りなし</p></td><td><p><code class="docutils literal notranslate"><span class="pre">C123456789AB</span></code></p></td></tr><tr class="row-odd"><td><p>小文字</p></td><td><p><code class="docutils literal notranslate"><span class="pre">c1:23:45:67:89:ab</span></code></p></td></tr></tbody></table>
+<p>区切り文字の混在（<code class="docutils literal notranslate"><span class="pre">C1:23-45:67:89:AB</span></code>）や桁の過不足は <code class="docutils literal notranslate"><span class="pre">0x10100300</span></code> になります。</p>
+<p>表記の違いを受け付けるのは MAC Address の値だけです。JSON オプションの Key と、その他の列挙値は大文字・小文字を区別します。通知内容や一覧では、MAC アドレスを常に大文字のコロン区切り（<code class="docutils literal notranslate"><span class="pre">C1:23:45:67:89:AB</span></code>）で返します。</p>
+</section>
+            </div>
+          </div>
+          <footer>
+            <div class="rst-footer-buttons" role="navigation"><a href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html" class="btn btn-neutral float-left" title="1. SwitchBot Meterプロバイダーエラーコード" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="5_2_AppendixB_ReceptionAndStaleDetection.html" class="btn btn-neutral float-right" title="2. 受信間隔と途絶判定" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+            <div role="contentinfo"><p>&#169; Copyright 2026, Hirota Touma.</p></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

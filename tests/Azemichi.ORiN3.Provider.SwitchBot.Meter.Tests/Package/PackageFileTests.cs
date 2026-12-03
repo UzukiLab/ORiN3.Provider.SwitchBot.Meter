@@ -292,26 +292,35 @@ public class PackageMetadataTests
     [Fact]
     public void マニュアルの配置とプロバイダーID()
     {
+        // Same layout as the official provider manuals: index, one page per chapter / class, appendix and release notes.
         foreach (var lang in new[] { "ja", "en" })
         {
-            Assert.True(File.Exists(Path.Combine(Files.ProjectDir, "_Doc", "Manual", "Provider", lang, "index.html")));
-            foreach (var p in new[] { "Chapter-1/1_Introduction.html", "Chapter-3/3_ClassReference.html", "Chapter-4/4_ErrorCode.html", "Chapter-5/5_Appendix.html" })
-                Assert.True(File.Exists(Path.Combine(Files.ProjectDir, "_Doc", "Manual", "Provider", lang, "_src", p)), $"{lang}/{p}");
+            foreach (var p in new[]
+            {
+                "index.html", "_src/Chapter-1/1_Introduction.html", "_src/Chapter-2/2_SetupForApplicationDevelopment.html",
+                "_src/Chapter-3/3_1_ClassReference.html", "_src/Chapter-4/4_SwitchBotMeterProvidersErrorCode.html",
+                "_src/Chapter-5/5_6_AppendixF_ProviderId.html", "ManualLicenses.html", "CommonManual.html", "ReleaseNoteLink.html",
+            })
+                Assert.True(File.Exists(Path.Combine(Files.ProjectDir, "_Doc", "Manual", "Provider", lang, p)), $"{lang}/{p}");
         }
-        Assert.Contains(ProviderId, Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_Appendix.html"));
-        Assert.Contains("数秒〜1分程度", Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_Appendix.html"));
+        Assert.Contains(ProviderId, Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_6_AppendixF_ProviderId.html"));
+        Assert.Contains("数秒から 1 分程度", Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html"));
+        Assert.Contains("1.0.0-beta.1", Files.Read("_Doc/Manual/Provider/ja/ReleaseNoteLink.html"));
     }
 
     [Fact]
-    public void マニュアルに全クラスと全固有エラーコードが載っている()
+    public void マニュアルに全クラスのページと全固有エラーコードが載っている()
     {
-        var reference = Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-3/3_ClassReference.html");
+        var reference = Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-3/3_1_ClassReference.html");
+        var pages = Directory.GetFiles(Path.Combine(Files.ProjectDir, "_Doc", "Manual", "Provider", "ja", "_src", "Chapter-3"))
+            .Select(Path.GetFileName).ToList();
         foreach (var c in Files.Config().GetProperty("classInfos").EnumerateArray())
         {
             var cls = c.S("typeName").Split(',')[0].Split('.').Last();
             Assert.Contains(cls, reference);
+            Assert.Contains(pages, f => f!.EndsWith($"_{cls}Class.html", StringComparison.Ordinal));
         }
-        var errors = Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-4/4_ErrorCode.html");
+        var errors = Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-4/4_SwitchBotMeterProvidersErrorCode.html");
         foreach (var code in new[] { "0x10100200", "0x10100201", "0x10100202", "0x10100300", "0x10100301" }) Assert.Contains(code, errors);
     }
 

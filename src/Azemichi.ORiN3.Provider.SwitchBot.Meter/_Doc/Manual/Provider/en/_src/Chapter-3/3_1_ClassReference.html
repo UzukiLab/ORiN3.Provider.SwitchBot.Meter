@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1. クラスリファレンス &mdash; SwitchBot Meter Provider</title>
+  <style>
+.template-tag{font-weight:bold;margin-top:1em}
+table.docutils{border-collapse:collapse}
+table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;vertical-align:top}
+</style>
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Ref_theme.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Custom.css" />
+  <style>.wy-side-nav-search>a,.wy-side-nav-search>div.version{color:#1D253E}</style>
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../../index.html" class="icon icon-home">SwitchBot Meter Provider</a>
+          <div class="version">1.0.0-beta.1</div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Navigation menu">
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-1/1_Introduction.html">1. はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">セットアップ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-2/2_SetupForApplicationDevelopment.html">1. セットアップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">クラスリファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. クラスリファレンス</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3_2_SwitchBotMeterRootObjectClass.html">2. SwitchBotMeterRootObjectクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_3_BluetoothControllerClass.html">3. BluetoothControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_4_ThermoHygrometerControllerClass.html">4. ThermoHygrometerControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_5_TemperatureVariableClass.html">5. TemperatureVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_6_HumidityVariableClass.html">6. HumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_7_DewPointVariableClass.html">7. DewPointVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_8_SaturationDeficitVariableClass.html">8. SaturationDeficitVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_9_AbsoluteHumidityVariableClass.html">9. AbsoluteHumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_10_RssiVariableClass.html">10. RssiVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_11_LastReceivedVariableClass.html">11. LastReceivedVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_12_IsAliveVariableClass.html">12. IsAliveVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_13_BatteryVariableClass.html">13. BatteryVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_14_ModelVariableClass.html">14. ModelVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_15_SnapshotVariableClass.html">15. SnapshotVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_16_DiscoveredDevicesVariableClass.html">16. DiscoveredDevicesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_17_DeviceStatusesVariableClass.html">17. DeviceStatusesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_18_MeasurementReceivedEventClass.html">18. MeasurementReceivedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_19_AliveChangedEventClass.html">19. AliveChangedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_20_UnknownDeviceDetectedEventClass.html">20. UnknownDeviceDetectedEventクラス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">プロバイダーエラーコード</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html">1. SwitchBot Meterプロバイダーエラーコード</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html">1. MACアドレスの指定フォーマット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html">2. 受信間隔と途絶判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_3_AppendixC_ProviderStateTransition.html">3. プロバイダーの状態遷移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_4_AppendixD_AboutBitFlags.html">4. ステータスのビットフラグについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_5_AppendixE_Formulas.html">5. 計算値の計算式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_6_AppendixF_ProviderId.html">6. ProviderID</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_7_AppendixG_OSSLicenses.html">7. OSSライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ManualLicenses.html">8. ドキュメント内使用ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CommonManual.html">9. ORiN3プロバイダー共通仕様マニュアル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">改訂履歴</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ReleaseNoteLink.html">1. プロバイダー改訂履歴</a></li>
+</ul>
+        </div>
+      </div>
+    </nav>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Mobile navigation menu"><a href="../../index.html">SwitchBot Meter Provider</a></nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+              <li class="breadcrumb-item active">1. クラスリファレンス</li>
+            </ul>
+            <div class="rst-breadcrumbs-buttons" role="navigation"><a href="../Chapter-2/2_SetupForApplicationDevelopment.html" class="btn btn-neutral float-left" title="1. セットアップ" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_2_SwitchBotMeterRootObjectClass.html" class="btn btn-neutral float-right" title="2. SwitchBotMeterRootObjectクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+          </div>
+          <div role="main" class="document">
+            <div itemprop="articleBody">
+<section>
+<span id="link-classref"></span><h1><span class="section-number">1. </span>クラスリファレンス</h1>
+<p>SwitchBot Meterプロバイダーで実装されているクラスの一覧です。</p>
+<p>各クラスで生成できる子クラスを列挙しています。各クラスで使用できるメソッド、およびプロパティは各クラスを参照してください。また、本書では、特に記載がない限り、データ型は C# 言語の形式で表記します。</p>
+<p>本プロバイダーは Module・Job・File・Stream クラスを持ちません。また、コマンド（ExecuteAsync）はありません。</p>
+<p><strong>RootObject</strong></p>
+<p>SwitchBot Meterプロバイダーの Root クラスです。Controller クラスの生成元になります。詳細は <a class="reference internal" href="3_2_SwitchBotMeterRootObjectClass.html#link-switchbotmeterrootobject-class"><span class="std std-ref">SwitchBotMeterRootObjectクラス</span></a> を参照してください。</p>
+<p><strong>Controller</strong></p>
+<p>SwitchBot Meterプロバイダーで実装されている Controller クラスは以下のとおりです。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Controllerクラス名</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>BluetoothController</p></td><td><p>PC の Bluetooth アダプター 1 つに対応するコントローラーです。RootObject から生成します。</p></td><td><p><a class="reference internal" href="3_3_BluetoothControllerClass.html#link-bluetoothcontroller-class"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>ThermoHygrometerController</p></td><td><p>温湿度計 1 台に対応するコントローラーです。BluetoothController から生成します。</p></td><td><p><a class="reference internal" href="3_4_ThermoHygrometerControllerClass.html#link-thermohygrometercontroller-class"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table>
+<p><strong>Variable</strong></p>
+<p>SwitchBot Meterプロバイダーで実装されている Variable クラスは以下のとおりです。すべて読み取り専用です。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Variableクラス名</p></th><th class="head"><p>説明</p></th><th class="head"><p>Set</p></th><th class="head"><p>Get</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>TemperatureVariable</p></td><td><p>温度を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_5_TemperatureVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>HumidityVariable</p></td><td><p>相対湿度を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_6_HumidityVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>DewPointVariable</p></td><td><p>露点を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_7_DewPointVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>SaturationDeficitVariable</p></td><td><p>飽差を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_8_SaturationDeficitVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>AbsoluteHumidityVariable</p></td><td><p>絶対湿度を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_9_AbsoluteHumidityVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>RssiVariable</p></td><td><p>最後に受信したアドバタイズの受信信号強度（RSSI）を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_10_RssiVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>LastReceivedVariable</p></td><td><p>最後に温湿度を受信した日時を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_11_LastReceivedVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>IsAliveVariable</p></td><td><p>受信中かどうかを取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_12_IsAliveVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>BatteryVariable</p></td><td><p>電池残量を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_13_BatteryVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>ModelVariable</p></td><td><p>機種名を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_14_ModelVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>SnapshotVariable</p></td><td><p>同じ受信時点の値の組を取得します。ThermoHygrometerController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_15_SnapshotVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>DiscoveredDevicesVariable</p></td><td><p>ThermoHygrometerController が生成されていない温湿度計の一覧を取得します。BluetoothController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_16_DiscoveredDevicesVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>DeviceStatusesVariable</p></td><td><p>ThermoHygrometerController を生成済みの温湿度計の受信状況の一覧を取得します。BluetoothController から生成します。</p></td><td><p></p></td><td><p>✓</p></td><td><p><a class="reference internal" href="3_17_DeviceStatusesVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table>
+<p><strong>Event</strong></p>
+<p>SwitchBot Meterプロバイダーで実装されている Event クラスは以下のとおりです。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Eventクラス名</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>MeasurementReceivedEvent</p></td><td><p>温湿度を受信するたびに通知します。ThermoHygrometerController から生成します。</p></td><td><p><a class="reference internal" href="3_18_MeasurementReceivedEventClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>AliveChangedEvent</p></td><td><p>受信中と途絶が切り替わったときに通知します。ThermoHygrometerController から生成します。</p></td><td><p><a class="reference internal" href="3_19_AliveChangedEventClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>UnknownDeviceDetectedEvent</p></td><td><p>ThermoHygrometerController が生成されていない温湿度計を初めて受信したときに通知します。BluetoothController から生成します。</p></td><td><p><a class="reference internal" href="3_20_UnknownDeviceDetectedEventClass.html"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table>
+</section>
+            </div>
+          </div>
+          <footer>
+            <div class="rst-footer-buttons" role="navigation"><a href="../Chapter-2/2_SetupForApplicationDevelopment.html" class="btn btn-neutral float-left" title="1. セットアップ" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_2_SwitchBotMeterRootObjectClass.html" class="btn btn-neutral float-right" title="2. SwitchBotMeterRootObjectクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+            <div role="contentinfo"><p>&#169; Copyright 2026, Hirota Touma.</p></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>17. DeviceStatusesVariableクラス &mdash; SwitchBot Meter Provider</title>
+  <style>
+.template-tag{font-weight:bold;margin-top:1em}
+table.docutils{border-collapse:collapse}
+table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;vertical-align:top}
+</style>
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/css/Ref_theme.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/css/Custom.css" />
+  <style>.wy-side-nav-search>a,.wy-side-nav-search>div.version{color:#1D253E}</style>
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../../index.html" class="icon icon-home">SwitchBot Meter Provider</a>
+          <div class="version">1.0.0-beta.1</div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Navigation menu">
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-1/1_Introduction.html">1. はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">セットアップ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-2/2_SetupForApplicationDevelopment.html">1. セットアップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">クラスリファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="3_1_ClassReference.html">1. クラスリファレンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_2_SwitchBotMeterRootObjectClass.html">2. SwitchBotMeterRootObjectクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_3_BluetoothControllerClass.html">3. BluetoothControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_4_ThermoHygrometerControllerClass.html">4. ThermoHygrometerControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_5_TemperatureVariableClass.html">5. TemperatureVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_6_HumidityVariableClass.html">6. HumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_7_DewPointVariableClass.html">7. DewPointVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_8_SaturationDeficitVariableClass.html">8. SaturationDeficitVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_9_AbsoluteHumidityVariableClass.html">9. AbsoluteHumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_10_RssiVariableClass.html">10. RssiVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_11_LastReceivedVariableClass.html">11. LastReceivedVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_12_IsAliveVariableClass.html">12. IsAliveVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_13_BatteryVariableClass.html">13. BatteryVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_14_ModelVariableClass.html">14. ModelVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_15_SnapshotVariableClass.html">15. SnapshotVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_16_DiscoveredDevicesVariableClass.html">16. DiscoveredDevicesVariableクラス</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">17. DeviceStatusesVariableクラス</a>
+<ul><li class="toctree-l2"><a class="reference internal" href="#link-generation">17.1. DeviceStatusesVariableの生成</a></li><li class="toctree-l2"><a class="reference internal" href="#link-methods">17.2. メソッド</a></li></ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3_18_MeasurementReceivedEventClass.html">18. MeasurementReceivedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_19_AliveChangedEventClass.html">19. AliveChangedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_20_UnknownDeviceDetectedEventClass.html">20. UnknownDeviceDetectedEventクラス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">プロバイダーエラーコード</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html">1. SwitchBot Meterプロバイダーエラーコード</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html">1. MACアドレスの指定フォーマット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html">2. 受信間隔と途絶判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_3_AppendixC_ProviderStateTransition.html">3. プロバイダーの状態遷移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_4_AppendixD_AboutBitFlags.html">4. ステータスのビットフラグについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_5_AppendixE_Formulas.html">5. 計算値の計算式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_6_AppendixF_ProviderId.html">6. ProviderID</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_7_AppendixG_OSSLicenses.html">7. OSSライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ManualLicenses.html">8. ドキュメント内使用ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CommonManual.html">9. ORiN3プロバイダー共通仕様マニュアル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">改訂履歴</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ReleaseNoteLink.html">1. プロバイダー改訂履歴</a></li>
+</ul>
+        </div>
+      </div>
+    </nav>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Mobile navigation menu"><a href="../../index.html">SwitchBot Meter Provider</a></nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+              <li class="breadcrumb-item active">17. DeviceStatusesVariableクラス</li>
+            </ul>
+            <div class="rst-breadcrumbs-buttons" role="navigation"><a href="3_16_DiscoveredDevicesVariableClass.html" class="btn btn-neutral float-left" title="16. DiscoveredDevicesVariableクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_18_MeasurementReceivedEventClass.html" class="btn btn-neutral float-right" title="18. MeasurementReceivedEventクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+          </div>
+          <div role="main" class="document">
+            <div itemprop="articleBody">
+<section>
+<span id="link-var_statuses"></span><h1><span class="section-number">17. </span>DeviceStatusesVariableクラス</h1>
+<p>object型として、ThermoHygrometerController を生成済みの温湿度計の受信状況の一覧を取得するクラスです。本クラスの生成方法は <a class="reference internal" href="#link-generation"><span class="std std-ref">DeviceStatusesVariableの生成</span></a> を参照してください。</p>
+<p>値の更新タイミングは、以下のとおりです。</p>
+<ul class="simple"><li><p>値の取得時に、各 ThermoHygrometerController が保持している状態を集めます。</p></li></ul>
+<p>本クラスでサポートされるメソッドとプロパティは以下のとおりです。</p>
+<ul><li><p><strong>メソッド</strong><br>プロバイダー独自の動作をするメソッドです。その他、ORiN3共通のメソッドに関しては「<a class="external reference" href="../../../../Common/ja/index.html">ORiN3共通マニュアル</a>」を参照してください。</p><table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名称</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>GetValueAsync</p></td><td><p>object型として、値を取得します。</p></td><td><p><a class="reference internal" href="#link-getvalueasync"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table></li><li><p><strong>プロパティ</strong><br>ORiN3共通のプロパティとなります。詳細は「<a class="external reference" href="../../../../Common/ja/index.html">ORiN3共通マニュアル</a>」を参照してください。</p></li></ul>
+<span id="link-generation"></span><h2><span class="section-number">17.1. </span>DeviceStatusesVariableの生成<a class="headerlink" href="#link-generation" title="この見出しへのパーマリンク"></a></h2>
+<p>BluetoothController の CreateVariableAsync メソッドにより、DeviceStatusesVariable のインスタンスを生成できます。本節では生成の仕方を解説します。</p>
+<p class="template-tag">Variableクラスの型名</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DeviceStatusesVariable, Azemichi.ORiN3.Provider.SwitchBot.Meter"
+</pre></div></div>
+<p class="template-tag">JSONオプション</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Key</p></th><th class="head"><p>データ型</p></th><th class="head"><p>必須</p></th><th class="head"><p>説明</p></th><th class="head"><p>値範囲</p></th><th class="head"><p>デフォルト値</p></th></tr></thead><tbody><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">@Version</span></code></p></td><td><p>string</p></td><td><p>✓</p></td><td><p>対象となるプロバイダーバージョンです。<code class="docutils literal notranslate"><span class="pre">1.0.0</span></code> を指定します。</p></td><td><p></p></td><td><p></p></td></tr></tbody></table>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>var typeName = "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DeviceStatusesVariable, Azemichi.ORiN3.Provider.SwitchBot.Meter";
+var option = "{ \"@Version\": \"1.0.0\" }";
+var variable = await bluetooth.CreateVariableAsync&lt;object&gt;("DeviceStatuses", typeName, option);
+</pre></div></div>
+<span id="link-methods"></span><h2><span class="section-number">17.2. </span>メソッド<a class="headerlink" href="#link-methods" title="この見出しへのパーマリンク"></a></h2>
+<span id="link-getvalueasync"></span><h3><span class="section-number">17.2.1. </span>GetValueAsync<a class="headerlink" href="#link-getvalueasync" title="この見出しへのパーマリンク"></a></h3>
+<p>object型として、ThermoHygrometerController を生成済みの温湿度計の受信状況の一覧を取得するメソッドです。書式、および引数は「<a class="external reference" href="../../../../Common/ja/_src/Chapter-4/4_23_GetValueAsync.html">ORiN3共通マニュアル</a>」を参照してください。</p>
+<p class="template-tag">戻り値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>object</p></td><td><p>object[] です。各要素は ThermoHygrometerController 1 つ分の受信状況（Dictionary&lt;string, object?&gt;）です。該当する温湿度計がない場合は空の配列です。</p></td></tr></tbody></table>
+<p class="template-tag">各要素の値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Key</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>MacAddress</p></td><td><p>string</p></td><td><p>MAC アドレス（大文字のコロン区切り）</p></td></tr><tr class="row-odd"><td><p>IsAlive</p></td><td><p>bool</p></td><td><p>受信中なら true</p></td></tr><tr class="row-even"><td><p>LastReceived</p></td><td><p>DateTime?</p></td><td><p>最後に受信した日時（UTC。一度も受信していない場合は null）</p></td></tr><tr class="row-odd"><td><p>Rssi</p></td><td><p>int?</p></td><td><p>最後に受信したときの RSSI（dBm）</p></td></tr></tbody></table>
+<div class="admonition note"><p class="admonition-title">注釈</p><p>本クラスは読み取り専用です。SetValueAsync を実行すると <code class="docutils literal notranslate"><span class="pre">0x10000206</span></code> が発生します。</p></div>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>var typeName = "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DeviceStatusesVariable, Azemichi.ORiN3.Provider.SwitchBot.Meter";
+var option = "{ \"@Version\": \"1.0.0\" }";
+var variable = await bluetooth.CreateVariableAsync&lt;object&gt;("DeviceStatuses", typeName, option);
+var devices = (object[])await variable.GetValueAsync();
+foreach (IDictionary&lt;string, object?&gt; device in devices)
+{
+    Console.WriteLine(device["MacAddress"]);
+}
+</pre></div></div>
+</section>
+            </div>
+          </div>
+          <footer>
+            <div class="rst-footer-buttons" role="navigation"><a href="3_16_DiscoveredDevicesVariableClass.html" class="btn btn-neutral float-left" title="16. DiscoveredDevicesVariableクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_18_MeasurementReceivedEventClass.html" class="btn btn-neutral float-right" title="18. MeasurementReceivedEventクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+            <div role="contentinfo"><p>&#169; Copyright 2026, Hirota Touma.</p></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

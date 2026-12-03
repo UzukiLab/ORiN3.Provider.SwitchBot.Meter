@@ -1,5 +1,7 @@
 # Azemichi.ORiN3.Provider.SwitchBot.Meter
 
+[![CI](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
+
 日本語 | [English](README.en.md)
 
 PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE アドバタイズを受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
@@ -64,6 +66,8 @@ dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
 
 テストのほとんどは偽の BLE 受信部品を使うので、Bluetooth のない環境でも動きます。
+
+GitHub Actions で、push のたびにビルドとテストを行い、バージョンのタグを付けると nuget.org に公開します。手順は [docs/release.md](docs/release.md) にあります。
 
 ## フォルダー構成
 

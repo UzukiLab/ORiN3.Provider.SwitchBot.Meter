@@ -1,5 +1,7 @@
 # Azemichi.ORiN3.Provider.SwitchBot.Meter
 
+[![CI](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
+
 [日本語](README.md) | English
 
 A **third-party** [ORiN3](https://orin.jp/) provider that receives BLE advertisements from SwitchBot thermo-hygrometers
@@ -38,6 +40,8 @@ Requires the .NET 8 SDK.
 dotnet test Azemichi.ORiN3.Provider.SwitchBot.Meter.sln
 dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
+
+GitHub Actions builds and tests every push and publishes to nuget.org when a version tag is pushed (see [docs/release.md](docs/release.md), in Japanese).
 
 The provider manual (`src/Azemichi.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/`) and the
 [architecture page](docs/architecture.md) are written in Japanese.

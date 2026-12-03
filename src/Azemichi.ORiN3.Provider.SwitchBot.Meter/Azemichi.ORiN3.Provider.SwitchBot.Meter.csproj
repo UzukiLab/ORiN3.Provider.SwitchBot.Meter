@@ -67,6 +67,12 @@
              Properties="_SBBackendDir=$([System.IO.Path]::GetFullPath('$(PublishDir)'))" />
   </Target>
 
+  <!-- The package uses the Windows apphost (see SBStagePackage). Restore it explicitly so that packing also works on a
+       clean Linux machine (CI), where restore would otherwise fetch only the apphost of the build machine. -->
+  <ItemGroup>
+    <PackageDownload Include="Microsoft.NETCore.App.Host.win-x64" Version="[$(BundledNETCoreAppPackageVersion)]" />
+  </ItemGroup>
+
   <!-- Package staging: publish (with both backends) into obj/package-stage/lib/net8.0/, plus LICENSE.txt and Readme.md.
        The apphost is the Windows one (Azemichi.ORiN3.Provider.SwitchBot.Meter.exe) like the official packages; on Linux the
        provider runs as `dotnet Azemichi.ORiN3.Provider.SwitchBot.Meter.dll`. -->

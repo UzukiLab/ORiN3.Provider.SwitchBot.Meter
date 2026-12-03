@@ -1,6 +1,6 @@
 {
   "providerPath": "Azemichi.ORiN3.Provider.SwitchBot.Meter.dll",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "providerId": "EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0",
   "providerName": "SwitchBot Meter Provider",
   "manual": {

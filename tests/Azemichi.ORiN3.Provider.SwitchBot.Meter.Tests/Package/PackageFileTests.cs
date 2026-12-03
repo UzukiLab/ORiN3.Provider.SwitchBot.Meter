@@ -44,7 +44,7 @@ public class ProviderConfigTests
     public async Task 公式の_ORiN3ProviderConfigReader_で読める()
     {
         var cfg = await ORiN3ProviderConfigReader.ReadAsync(new FileInfo(Path.Combine(Files.ProjectDir, ".orin3providerconfig")));
-        Assert.Equal("1.0.0-beta.1", cfg.Version);
+        Assert.Equal("1.0.0-beta.2", cfg.Version);
         Assert.Equal("EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0", cfg.UniqueId);
         Assert.Equal(18, cfg.ClassInfos!.Length);
     }
@@ -305,7 +305,7 @@ public class PackageMetadataTests
         }
         Assert.Contains(ProviderId, Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_6_AppendixF_ProviderId.html"));
         Assert.Contains("数秒から 1 分程度", Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html"));
-        Assert.Contains("1.0.0-beta.1", Files.Read("_Doc/Manual/Provider/ja/ReleaseNoteLink.html"));
+        Assert.Contains("1.0.0-beta.2", Files.Read("_Doc/Manual/Provider/ja/ReleaseNoteLink.html"));
     }
 
     [Fact]
@@ -389,12 +389,12 @@ public class PackageMetadataTests
     }
 }
 
-/// <summary>機能: dotnet pack の出力（out/Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.1.nupkg）の配置。nupkg が無いとき（pack 前）は何もしない。</summary>
+/// <summary>機能: dotnet pack の出力（out/Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg）の配置。nupkg が無いとき（pack 前）は何もしない。</summary>
 public class NupkgLayoutTests
 {
     private static string? NupkgPath()
     {
-        var p = Path.GetFullPath(Path.Combine(Files.ProjectDir, "..", "..", "out", "Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.1.nupkg"));
+        var p = Path.GetFullPath(Path.Combine(Files.ProjectDir, "..", "..", "out", "Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg"));
         return File.Exists(p) ? p : null;
     }
 

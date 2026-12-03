@@ -19,7 +19,7 @@ LANGS = ("ja", "en")
 PROVIDER_NAME = "SwitchBot Meter Provider"
 SHORT = "SwitchBot Meterプロバイダー"
 PROVIDER_ID = "EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0"
-VERSION = "1.0.0-beta.1"
+VERSION = "1.0.0-beta.2"
 OPTION_VERSION = "1.0.0"  # value of "@Version"
 NS = "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object"
 ASM = "Azemichi.ORiN3.Provider.SwitchBot.Meter"
@@ -27,7 +27,8 @@ COPYRIGHT = "2026, Hirota Touma"
 MAC_EXAMPLE = "C1:23:45:67:89:AB"  # fictitious
 
 RELEASES = [
-    ("2026-12-3", "1.0.0-beta.1", "初版（ベータ版）"),
+    ("2026-11-28", "1.0.0-beta.1", "初版（ベータ版）"),
+    ("2026-12-3", "1.0.0-beta.2", "・マニュアルを公式のプロバイダーマニュアルと同じ構成に変更<br>・日本語の説明の「広告」を「アドバタイズ」に変更（プロバイダーの説明文を含む）"),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------

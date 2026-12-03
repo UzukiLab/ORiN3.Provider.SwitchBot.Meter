@@ -9,7 +9,7 @@ RSSI・電池残量・機種を [ORiN3](https://orin.jp/) の Variable / Event �
 
 - NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
 - プロバイダー ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`
-- 状態: ベータ版（`1.0.0-beta.1`）
+- 状態: ベータ版（`1.0.0-beta.2`）
 
 ## 特長
 
@@ -51,7 +51,7 @@ Root
 ORiN3 の署名がないパッケージのため、ORiN3 Remote Engine の CLI で `-fs` オプションを付けてインストールします。
 
 ```
-orin3.remoteengine prov install <パス>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.1.nupkg -fs
+orin3.remoteengine prov install <パス>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg -fs
 ```
 
 ## ビルドとテスト

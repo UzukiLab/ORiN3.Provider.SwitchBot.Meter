@@ -10,7 +10,7 @@ absolute humidity, RSSI, battery level and model as ORiN3 Variables and Events.
 
 - NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
 - Provider ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`
-- Status: beta (`1.0.0-beta.1`)
+- Status: beta (`1.0.0-beta.2`)
 
 ## Supported environments
 
@@ -27,7 +27,7 @@ Linux has been tested with automated tests only; real hardware (e.g. Raspberry P
 The package is not signed by the ORiN3 signing scheme, so the ORiN3 Remote Engine CLI needs the `-fs` option:
 
 ```
-orin3.remoteengine prov install <path>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.1.nupkg -fs
+orin3.remoteengine prov install <path>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg -fs
 ```
 
 ## Build and test

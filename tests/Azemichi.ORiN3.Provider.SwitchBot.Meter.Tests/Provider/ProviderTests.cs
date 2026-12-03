@@ -119,7 +119,7 @@ public class BluetoothControllerTests
     {
         Assert.Equal((int)ResultCode.InvalidVersion, await CodeAsync(() =>
             _host.Root.CreateControllerAsync("bt-nover", Type("Controller", "BluetoothController"), "{\"Adapter Name\":\"hci-nover\"}")));
-        // Core 1.1.3: "@Version" はメジャー一致かつマイナーが構成ファイルの version（1.0.0-beta.1）以下なら通る
+        // Core 1.1.3: "@Version" はメジャー一致かつマイナーが構成ファイルの version（1.0.0-beta.2）以下なら通る
         foreach (var bad in new[] { "0.1.0", "2.0.0", "1.1.0" })
             Assert.Equal((int)ResultCode.UnmatchVersion, await CodeAsync(() =>
                 _host.Root.CreateControllerAsync("bt-v1", Type("Controller", "BluetoothController"), $"{{\"@Version\":\"{bad}\",\"Adapter Name\":\"hci-v1\"}}")));

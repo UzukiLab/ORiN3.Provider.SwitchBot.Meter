@@ -20,7 +20,7 @@ namespace Azemichi.ORiN3.Provider.SwitchBot.Meter.Tests.Provider;
 /// </summary>
 public sealed class ProviderHost : IAsyncLifetime
 {
-    public const string Version = "1.0.0"; // "@Version"（ORiN3 の option の版）。パッケージ版は 1.0.0-beta.1
+    public const string Version = "1.0.0"; // "@Version"（ORiN3 の option の版）。パッケージ版は 1.0.0-beta.2
     public const string Ns = "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object";
     public const string Asm = "Azemichi.ORiN3.Provider.SwitchBot.Meter";
 

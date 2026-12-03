@@ -11,10 +11,10 @@ public class SmokeOptionsTests
     [Fact]
     public void OptionVersion_既定は1_0_0_プロバイダー版は1_0_0_beta_1()
     {
-        // Core 1.1.3 は "@Version" を構成ファイルの version（1.0.0-beta.1）と照合し、1.0.0 なら通る（2026-11-26 結合テストで確認）
+        // Core 1.1.3 は "@Version" を構成ファイルの version（1.0.0-beta.2）と照合し、1.0.0 なら通る（2026-11-26 結合テストで確認）
         var o = SmokeOptions.Parse(Array.Empty<string>());
         Assert.Equal("1.0.0", o.OptionVersion);
-        Assert.Equal("1.0.0-beta.1", o.Version);
+        Assert.Equal("1.0.0-beta.2", o.Version);
         Assert.Equal("1.0.0", SmokeOptions.Parse(new[] { "--option-version", "1.0.0" }).OptionVersion);
         var o2 = SmokeOptions.Parse(new[] { "--option-version", "0.1.0", "--version", "0.1.0" });
         Assert.Equal("0.1.0", o2.OptionVersion);
@@ -41,7 +41,7 @@ public class SmokeOptionsTests
         Assert.Equal(120, o.Seconds);
         Assert.Equal("http://127.0.0.1:7103", o.RemoteEngineUri);
         Assert.Equal("EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0", o.ProviderId);
-        Assert.Equal("1.0.0-beta.1", o.Version);
+        Assert.Equal("1.0.0-beta.2", o.Version);
         Assert.Null(o.Error);
     }
 

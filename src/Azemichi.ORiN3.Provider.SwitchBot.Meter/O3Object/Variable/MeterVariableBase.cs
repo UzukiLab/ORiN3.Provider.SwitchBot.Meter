@@ -18,7 +18,7 @@ public abstract class MeterVariableBase<T> : VariableBase<T>
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
         _channel = fromParent as MeterChannel
-            ?? throw new InvalidOperationException($"{GetType().Name} must be created by a ThermoHygrometerController.");
+            ?? throw ProviderErrors.WrongParent($"{GetType().Name} must be created by a ThermoHygrometerController.");
         ProviderErrors.Run(() => NoOptions.Validate(option));
     }
 
@@ -40,7 +40,7 @@ public abstract class BluetoothVariableBase : VariableBase<object>
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
         _scanner = fromParent as BluetoothScanner
-            ?? throw new InvalidOperationException($"{GetType().Name} must be created by a BluetoothController.");
+            ?? throw ProviderErrors.WrongParent($"{GetType().Name} must be created by a BluetoothController.");
         ProviderErrors.Run(() => NoOptions.Validate(option));
     }
 

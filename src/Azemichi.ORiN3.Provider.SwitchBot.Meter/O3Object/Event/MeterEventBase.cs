@@ -20,7 +20,7 @@ public abstract class NotificationEventBase<TSource> : EventBase where TSource :
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
         var source = fromParent as TSource
-            ?? throw new InvalidOperationException($"{GetType().Name} cannot be created under this parent.");
+            ?? throw ProviderErrors.WrongParent($"{GetType().Name} cannot be created under this parent.");
         ProviderErrors.Run(() => NoOptions.Validate(option));
         _source = source;
         Attach(source, OnNotification);

@@ -36,6 +36,13 @@ internal static class ProviderErrors
     public static ProviderCoreException ToProviderException(MeterProviderException ex)
         => new(ex.Message, (ResultCode)ex.ResultCode);
 
+    /// <summary>
+    /// An object was created under a parent it does not belong to. Core already rejects hierarchies that are not in
+    /// .orin3providerconfig (ArgumentInvalidValue), so this only fires if the code and the configuration disagree; it
+    /// uses the same ResultCode so that a client sees the same error either way.
+    /// </summary>
+    public static ProviderCoreException WrongParent(string message) => new(message, ResultCode.ArgumentInvalidValue);
+
     public static T Run<T>(Func<T> action)
     {
         try { return action(); }

@@ -22,7 +22,7 @@ public class BluetoothController : ControllerBase
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
         var services = fromParent as ProviderServices
-            ?? throw new InvalidOperationException("BluetoothController must be created directly under the provider's root object.");
+            ?? throw ProviderErrors.WrongParent("BluetoothController must be created directly under the provider's root object.");
         var options = ProviderErrors.Run(() => BluetoothControllerOptions.Parse(option));
         _adapterClaim = ProviderErrors.Run(() => services.AdapterClaims.Claim(options.AdapterName));
         _scanner = new BluetoothScanner(options, services.SourceProvider, services.ScannerSettings());

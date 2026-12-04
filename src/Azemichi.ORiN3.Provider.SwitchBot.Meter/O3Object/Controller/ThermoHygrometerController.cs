@@ -21,7 +21,7 @@ public class ThermoHygrometerController : ControllerBase
     {
         await base.OnInitializingAsync(option, needVersionCheck, fromParent, token).ConfigureAwait(false);
         if (fromParent is not BluetoothScanner scanner)
-            throw new InvalidOperationException("ThermoHygrometerController must be created by a BluetoothController.");
+            throw ProviderErrors.WrongParent("ThermoHygrometerController must be created by a BluetoothController.");
         var options = ProviderErrors.Run(() => ThermoHygrometerControllerOptions.Parse(option));
         _channel = ProviderErrors.Run(() => scanner.AddMeter(options));
         _scanner = scanner;

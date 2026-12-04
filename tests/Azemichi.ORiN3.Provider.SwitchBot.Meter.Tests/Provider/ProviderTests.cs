@@ -537,6 +537,16 @@ public class ResultCodeConsistencyTests
     }
 
     [Fact]
+    public void 固有コードは_ORiN3_の共通コードと重ならず_互いにも重ならない()
+    {
+        var specific = new[] { ProviderResultCodes.AdapterUnavailable, ProviderResultCodes.ScanStartFailed, ProviderResultCodes.AdapterAlreadyInUse,
+            ProviderResultCodes.InvalidMacAddress, ProviderResultCodes.MeterAlreadyExists };
+        var common = Enum.GetValues<ResultCode>().Select(v => (int)v).ToHashSet();
+        Assert.All(specific, c => Assert.DoesNotContain(c, common));   // e.g. 0x10100000 is ResultCode.ProviderSpecificResultCode
+        Assert.Equal(specific.Length, specific.Distinct().Count());
+    }
+
+    [Fact]
     public void 固有コードは_ProviderCoreException_にそのまま載る()
     {
         var ex = ProviderErrors.ToProviderException(new MeterProviderException(ProviderResultCodes.InvalidMacAddress, "bad mac"));

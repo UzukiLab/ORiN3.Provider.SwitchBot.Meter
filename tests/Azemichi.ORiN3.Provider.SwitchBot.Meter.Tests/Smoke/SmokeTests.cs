@@ -27,10 +27,10 @@ public class SmokeOptionsTests
     {
         var asm = typeof(Meter.O3Object.Controller.BluetoothController).Assembly.GetName().Name;
         Assert.Equal("Azemichi.ORiN3.Provider.SwitchBot.Meter", asm);
-        Assert.Equal(asm, SmokeRunner.Asm);
-        Assert.Equal(asm + ".O3Object", SmokeRunner.Ns);
-        Assert.Equal(asm, ProviderHost.Asm);
-        Assert.Equal(asm + ".O3Object", ProviderHost.Ns);
+        Assert.Equal(SmokeRunner.Asm, asm);
+        Assert.Equal(SmokeRunner.Ns, asm + ".O3Object");
+        Assert.Equal(ProviderHost.Asm, asm);
+        Assert.Equal(ProviderHost.Ns, asm + ".O3Object");
     }
 
     [Fact]

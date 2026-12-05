@@ -34,7 +34,7 @@ jobs:
           fi
 
       - name: Build
-        run: dotnet build --configuration Release
+        run: dotnet build --configuration Release --disable-build-servers
 
       - name: Pack
         run: dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter --configuration Release --no-build

@@ -5,7 +5,7 @@ GitHub Actions で、テストと nuget.org への公開を自動化していま
 | ワークフロー | いつ動くか | やること |
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | main への push、Pull Request、手動実行 | ビルド、パッケージ作成、テスト。テスト結果と .nupkg を成果物として保存 |
-| [Release](../.github/workflows/release.yml) | `v` で始まるタグの push（例: `v1.0.0-beta.2`） | タグとバージョンの一致確認、ビルド、テスト、nuget.org への公開、GitHub Release の作成 |
+| [Release](../.github/workflows/release.yml) | Actions 画面からの手動実行（main）、または `v` で始まるタグの push（例: `v1.0.0-beta.2`） | バージョンとタグの確認、ビルド、テスト、nuget.org への公開、GitHub Release（とタグ）の作成 |
 
 Bluetooth の実機を使う確認（`tools/ProviderSmokeTest`、`tools/BleProbe`）は CI では動かしません。リリース前に手元の PC で行います。
 
@@ -46,12 +46,14 @@ Settings → Secrets and variables → Actions で、`NUGET_USER` に nuget.org 
 2. マニュアルを作り直す: `python3 src/Azemichi.ORiN3.Provider.SwitchBot.Meter/build_manual.py`
 3. 手元でビルド・テストし、実機でスモークテストを行う。
 4. main に push し、CI が成功することを確認する。
-5. タグを付けて push する。
+5. Release ワークフローを始める。次のどちらかです。
+   - **手動実行**: GitHub の Actions → Release → Run workflow で、ブランチ `main` を選んで実行する。タグ `v<Version>` は GitHub Release と一緒に自動で作られます（同じタグがすでにあると止まります）。
+   - **タグの push**:
 
-   ```
-   git tag v1.0.0-beta.2
-   git push origin v1.0.0-beta.2
-   ```
+     ```
+     git tag v1.0.0-beta.2
+     git push origin v1.0.0-beta.2
+     ```
 
 6. GitHub の Actions で Release ワークフローを開き、`publish` ジョブを承認する（Review deployments）。
 7. nuget.org で公開を確認する。GitHub Release も自動で作られ、.nupkg が添付されます（`-beta` などが付く版はプレリリース扱い）。

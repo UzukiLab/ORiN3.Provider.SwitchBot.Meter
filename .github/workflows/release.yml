@@ -1,6 +1,10 @@
-# Publish to nuget.org when a version tag (v1.0.0-beta.2 etc.) is pushed.
+# Publish to nuget.org.
 #
-# - The tag must match <Version> in Directory.Build.props.
+# Two ways to start it:
+# - push a version tag (v1.0.0-beta.2 etc.); the tag must match <Version> in Directory.Build.props, or
+# - run it by hand from the Actions tab ("Run workflow" on main); the tag v<Version> is created with the GitHub
+#   Release, and the run stops if that tag already exists.
+#
 # - Publishing runs in the "nuget" environment. Set "Required reviewers" on that environment so that nothing is
 #   uploaded until the owner approves the run on GitHub.
 # - Authentication uses nuget.org Trusted Publishing (no API key is stored). One-time setup on nuget.org and
@@ -10,6 +14,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,6 +23,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,12 +32,25 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Check that the tag matches the version
+      - name: Check the version and the tag
+        id: version
         run: |
           version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
-          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match <Version>${version}</Version> in Directory.Build.props"
-            exit 1
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+              echo "::error::Tag ${GITHUB_REF_NAME} does not match <Version>${version}</Version> in Directory.Build.props"
+              exit 1
+            fi
+          else
+            if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+              echo "::error::Run the release from main (this run is on ${GITHUB_REF})"
+              exit 1
+            fi
+            if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
+              echo "::error::Tag v${version} already exists. Raise <Version> in Directory.Build.props first."
+              exit 1
+            fi
           fi
 
       - name: Build
@@ -77,11 +97,12 @@ jobs:
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release (and the tag, when started by hand)
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           prerelease=""
-          case "${GITHUB_REF_NAME}" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "${GITHUB_REF_NAME}" out/*.nupkg --repo "${GITHUB_REPOSITORY}" \
-            --title "${GITHUB_REF_NAME}" --generate-notes ${prerelease}
+          case "${VERSION}" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "v${VERSION}" out/*.nupkg --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" \
+            --title "v${VERSION}" --generate-notes ${prerelease}

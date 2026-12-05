@@ -7,7 +7,7 @@
 PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE アドバタイズを受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
 RSSI・電池残量・機種を [ORiN3](https://orin.jp/) の Variable / Event として提供する**サードパーティ製**のプロバイダーです。
 
-> 個人プロジェクト「畦道（Azemichi）」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブとは関係ありません。
+> 個人プロジェクト「畦道（Azemichi）」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブの公式製品ではなく、各社のサポート対象外です。
 
 - NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
 - プロバイダー ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`

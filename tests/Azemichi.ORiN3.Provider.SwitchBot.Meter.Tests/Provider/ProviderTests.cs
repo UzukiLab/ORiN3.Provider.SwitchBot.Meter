@@ -360,14 +360,14 @@ public class ThermoHygrometerControllerTests
     }
 
     [Fact]
-    public async Task 同じ_MAC_は_0x10100301_不正な_MAC_は_0x10100300()
+    public async Task 同じ_MAC_は_0x10100301_不正な_MAC_は_JsonInvalidValue()
     {
         var bt = await _host.CreateBluetoothAsync();
         try
         {
             await _host.CreateMeterAsync(bt, "C1:23:45:67:89:AB");
             Assert.Equal(0x10100301, await CodeAsync(() => _host.CreateMeterAsync(bt, "c1-23-45-67-89-ab")));
-            Assert.Equal(0x10100300, await CodeAsync(() => _host.CreateMeterAsync(bt, "C1:23:45:67:89")));
+            Assert.Equal(0x10000601, await CodeAsync(() => _host.CreateMeterAsync(bt, "C1:23:45:67:89")));
             Assert.Equal(0x10000600, await CodeAsync(() =>
                 bt.CreateControllerAsync("nomac", Type("Controller", "ThermoHygrometerController"), Opt())));
             Assert.Equal(0x10000601, await CodeAsync(() => _host.CreateMeterAsync(bt, extra: "\"Temperature Unit\":\"celsius\"")));
@@ -532,7 +532,7 @@ public class ResultCodeConsistencyTests
     public void 固有コードは_ORiN3_の固有範囲()
     {
         foreach (var c in new[] { ProviderResultCodes.AdapterUnavailable, ProviderResultCodes.ScanStartFailed, ProviderResultCodes.AdapterAlreadyInUse,
-                     ProviderResultCodes.InvalidMacAddress, ProviderResultCodes.MeterAlreadyExists })
+                     ProviderResultCodes.MeterAlreadyExists })
             Assert.InRange(c, 0x10100000, 0x101FFFFF);
     }
 
@@ -540,7 +540,7 @@ public class ResultCodeConsistencyTests
     public void 固有コードは_ORiN3_の共通コードと重ならず_互いにも重ならない()
     {
         var specific = new[] { ProviderResultCodes.AdapterUnavailable, ProviderResultCodes.ScanStartFailed, ProviderResultCodes.AdapterAlreadyInUse,
-            ProviderResultCodes.InvalidMacAddress, ProviderResultCodes.MeterAlreadyExists };
+            ProviderResultCodes.MeterAlreadyExists };
         var common = Enum.GetValues<ResultCode>().Select(v => (int)v).ToHashSet();
         Assert.All(specific, c => Assert.DoesNotContain(c, common));   // e.g. 0x10100000 is ResultCode.ProviderSpecificResultCode
         Assert.Equal(specific.Length, specific.Distinct().Count());
@@ -549,8 +549,8 @@ public class ResultCodeConsistencyTests
     [Fact]
     public void 固有コードは_ProviderCoreException_にそのまま載る()
     {
-        var ex = ProviderErrors.ToProviderException(new MeterProviderException(ProviderResultCodes.InvalidMacAddress, "bad mac"));
-        Assert.Equal(0x10100300, (int)ex.ResultCode);
-        Assert.Equal("bad mac", ex.Message);
+        var ex = ProviderErrors.ToProviderException(new MeterProviderException(ProviderResultCodes.MeterAlreadyExists, "same mac"));
+        Assert.Equal(0x10100301, (int)ex.ResultCode);
+        Assert.Equal("same mac", ex.Message);
     }
 }

@@ -529,7 +529,6 @@ public class ProviderResultCodesTests
         Assert.Equal(0x10100200, ProviderResultCodes.AdapterUnavailable);
         Assert.Equal(0x10100201, ProviderResultCodes.ScanStartFailed);
         Assert.Equal(0x10100202, ProviderResultCodes.AdapterAlreadyInUse);
-        Assert.Equal(0x10100300, ProviderResultCodes.InvalidMacAddress);
         Assert.Equal(0x10100301, ProviderResultCodes.MeterAlreadyExists);
     }
 

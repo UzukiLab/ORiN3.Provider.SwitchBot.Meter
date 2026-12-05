@@ -1,6 +1,6 @@
 # Azemichi.ORiN3.Provider.SwitchBot.Meter
 
-> Third-party provider by the Azemichi (畦道) project. Not affiliated with SwitchBot, the ORiN Consortium or DENSO WAVE.
+> Third-party provider by the Azemichi (畦道) project. Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
 > This package replaces `ORiN3.Provider.SwitchBot.Meter` (renamed; the provider ID and class IDs are new, so both can be installed side by side).
 
 ORiN3 provider that receives SwitchBot thermo-hygrometer (Meter series) BLE advertisements with the PC's Bluetooth
@@ -21,4 +21,4 @@ Object tree: Root → BluetoothController ("Adapter Name", ...) → ThermoHygrom
 
 本プロバイダー（Hirota Touma 作成のソースと DLL）は MIT License です。同梱の DENSO WAVE 製 ORiN3.Provider.Core 関連ライブラリは MIT の対象外で、DENSO WAVE の使用許諾に従います。
 
-本パッケージは個人プロジェクト「畦道（Azemichi）」によるサードパーティ製のプロバイダーです（SwitchBot社、ORiN協議会、デンソーウェーブとは関係ありません）。旧名 `ORiN3.Provider.SwitchBot.Meter` から改名しました（プロバイダーIDも新規）。
+本パッケージは個人プロジェクト「畦道（Azemichi）」によるサードパーティ製のプロバイダーです（SwitchBot社、ORiN協議会、デンソーウェーブの公式製品ではなく、各社のサポート対象外です）。旧名 `ORiN3.Provider.SwitchBot.Meter` から改名しました（プロバイダーIDも新規）。

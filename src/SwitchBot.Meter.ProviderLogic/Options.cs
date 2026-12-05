@@ -70,9 +70,10 @@ public sealed record ThermoHygrometerControllerOptions
         var su = r.GetEnum(SaturationDeficitUnitKey, CoreUnits.ToOptionString(SaturationDeficitUnit.GramsPerCubicMetre),
             CoreUnits.ToOptionString(SaturationDeficitUnit.GramsPerCubicMetre), CoreUnits.ToOptionString(SaturationDeficitUnit.KiloPascal));
         r.Finish();
-        // Only the value of "MAC Address" accepts notation variants (設計書 3【決定 2026-11-25】).
+        // Only the value of "MAC Address" accepts notation variants (設計書 3【決定 2026-11-25】). An invalid value is
+        // the common JsonInvalidValue, like any other invalid option value (no provider-specific code).
         if (!MacAddress.TryParse(macText, out var mac))
-            throw new MeterProviderException(ProviderResultCodes.InvalidMacAddress,
+            throw new MeterProviderException(ProviderResultCodes.JsonInvalidValue,
                 $"Invalid \"{MacAddressKey}\": \"{macText}\". Use AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF or AABBCCDDEEFF.");
         CoreUnits.TryParseTemperatureUnit(tu, out var t);
         CoreUnits.TryParseSaturationDeficitUnit(su, out var s);

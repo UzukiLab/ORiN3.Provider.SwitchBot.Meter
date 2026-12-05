@@ -130,7 +130,7 @@ table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;ver
 </svg>
 <figcaption><p><span class="caption-text">構成図</span></p></figcaption>
 </figure>
-<div class="admonition note"><p class="admonition-title">注釈</p><p>本プロバイダーは個人プロジェクト「畦道（Azemichi）」による<strong>サードパーティ製</strong>のプロバイダーです。SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブとは関係ありません。</p></div>
+<div class="admonition note"><p class="admonition-title">注釈</p><p>本プロバイダーは個人プロジェクト「畦道（Azemichi）」による<strong>サードパーティ製</strong>のプロバイダーです。SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブの公式製品ではなく、各社のサポート対象外です。</p></div>
 <span id="link-introduction-flow"></span><h2><span class="section-number">1.1. </span>処理フロー<a class="headerlink" href="#link-introduction-flow" title="この見出しへのパーマリンク"></a></h2>
 <p>処理フローを以下に示します。</p>
 <ol class="arabic simple"><li><p>RootObject から <a class="reference internal" href="../Chapter-3/3_3_BluetoothControllerClass.html#link-bluetoothcontroller-class"><span class="std std-ref">BluetoothController</span></a> を生成し、ConnectAsync でスキャンを開始します。</p></li><li><p><a class="reference internal" href="../Chapter-3/3_16_DiscoveredDevicesVariableClass.html"><span class="std std-ref">DiscoveredDevicesVariable</span></a> で、近くにある温湿度計の MAC アドレス・機種・受信信号強度を確認します。</p></li><li><p>BluetoothController から、MAC アドレスを指定して <a class="reference internal" href="../Chapter-3/3_4_ThermoHygrometerControllerClass.html#link-thermohygrometercontroller-class"><span class="std std-ref">ThermoHygrometerController</span></a> を生成し、ConnectAsync で受信を開始します。</p></li><li><p>ThermoHygrometerController から Variable を生成して値を取得します。または Event を生成して、受信のたびに通知を受け取ります。</p></li></ol>

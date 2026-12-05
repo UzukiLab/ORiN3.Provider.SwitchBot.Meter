@@ -8,7 +8,7 @@ A **third-party** [ORiN3](https://orin.jp/) provider that receives BLE advertise
 (Meter series) with the PC's Bluetooth adapter and provides temperature, humidity, dew point, saturation deficit,
 absolute humidity, RSSI, battery level and model as ORiN3 Variables and Events.
 
-> Part of the personal project **Azemichi (畦道)**. Not affiliated with SwitchBot, the ORiN Consortium or DENSO WAVE.
+> Part of the personal project **Azemichi (畦道)**. Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
 
 - NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
 - Provider ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`

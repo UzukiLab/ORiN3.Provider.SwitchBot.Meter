@@ -234,7 +234,7 @@ public class PackageMetadataTests
         foreach (var (name, t) in texts)
         {
             Assert.True(t.Contains("third-party", StringComparison.OrdinalIgnoreCase) || t.Contains("サードパーティ"), name);
-            Assert.True(t.Contains("Not affiliated") || t.Contains("関係ありません"), name);
+            Assert.True(t.Contains("Not an official product") || t.Contains("公式製品ではなく"), name);
             Assert.True(t.Contains("Azemichi") || t.Contains("畦道"), name);
             Assert.DoesNotContain("unofficial", t, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("非公式", t);
@@ -321,7 +321,7 @@ public class PackageMetadataTests
             Assert.Contains(pages, f => f!.EndsWith($"_{cls}Class.html", StringComparison.Ordinal));
         }
         var errors = Files.Read("_Doc/Manual/Provider/ja/_src/Chapter-4/4_SwitchBotMeterProvidersErrorCode.html");
-        foreach (var code in new[] { "0x10100200", "0x10100201", "0x10100202", "0x10100300", "0x10100301" }) Assert.Contains(code, errors);
+        foreach (var code in new[] { "0x10100200", "0x10100201", "0x10100202", "0x10100301" }) Assert.Contains(code, errors);
     }
 
     [Fact]

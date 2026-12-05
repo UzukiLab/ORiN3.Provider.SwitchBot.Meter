@@ -18,9 +18,6 @@ public static class ProviderResultCodes
     /// <summary>A BluetoothController for the same adapter already exists.</summary>
     public const int AdapterAlreadyInUse = 0x10100202;
 
-    /// <summary>"MAC Address" is not a MAC address.</summary>
-    public const int InvalidMacAddress = 0x10100300;
-
     /// <summary>A ThermoHygrometerController with the same MAC address already exists under the BluetoothController.</summary>
     public const int MeterAlreadyExists = 0x10100301;
 

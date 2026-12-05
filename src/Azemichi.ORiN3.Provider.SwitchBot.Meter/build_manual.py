@@ -28,7 +28,7 @@ MAC_EXAMPLE = "C1:23:45:67:89:AB"  # fictitious
 
 RELEASES = [
     ("2026-11-28", "1.0.0-beta.1", "初版（ベータ版）"),
-    ("2026-12-3", "1.0.0-beta.2", "・マニュアルを公式のプロバイダーマニュアルと同じ構成に変更<br>・日本語の説明の「広告」を「アドバタイズ」に変更（プロバイダーの説明文を含む）<br>・親子関係が正しくない場合の例外を、ORiN3 の ResultCode（0x10000904）付きの例外に統一"),
+    ("2026-12-3", "1.0.0-beta.2", "・マニュアルを公式のプロバイダーマニュアルと同じ構成に変更<br>・日本語の説明の「広告」を「アドバタイズ」に変更（プロバイダーの説明文を含む）<br>・親子関係が正しくない場合の例外を、ORiN3 の ResultCode（0x10000904）付きの例外に統一<br>・MAC Address の形式誤りを、固有コード 0x10100300 から共通コード JsonInvalidValue（0x10000601）に変更"),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -215,12 +215,11 @@ ERRORS = [
     [c("0x10100200"), "Bluetooth アダプターが使えない場合に発生するエラー（アダプターが存在しない、電源がオフ、権限がない）", "BluetoothController の ConnectAsync で発生します。メッセージに OS から返された理由が入ります。"],
     [c("0x10100201"), "スキャンの開始に失敗した場合に発生するエラー", "BluetoothController の ConnectAsync で発生します。対応していない OS、OS 別のライブラリが見つからない、WinRT / BlueZ のエラーなどが原因です。"],
     [c("0x10100202"), "同じ Bluetooth アダプターの BluetoothController がすでに存在する場合に発生するエラー", "BluetoothController の生成時に発生します。Windows ではアダプター名にかかわらず 2 つ目の生成でエラーになります。"],
-    [c("0x10100300"), "MAC Address の形式が不正な場合に発生するエラー", "ThermoHygrometerController の生成時に発生します。"],
     [c("0x10100301"), "同じ MAC アドレスの ThermoHygrometerController がすでに存在する場合に発生するエラー", "ThermoHygrometerController の生成時に発生します。"],
 ]
 COMMON_ERRORS = [
     [c("0x10000600"), "JsonElementNotFound", "必須の JSON オプション（MAC Address など）が指定されていない。"],
-    [c("0x10000601"), "JsonInvalidValue", "JSON オプションの型や列挙値が正しくない（例: \"Temperature Unit\": \"celsius\"）。"],
+    [c("0x10000601"), "JsonInvalidValue", "JSON オプションの型や列挙値が正しくない（例: \"Temperature Unit\": \"celsius\"）。MAC Address の形式が正しくない。"],
     [c("0x10000602"), "JsonInvalidValueRange", "JSON オプションの値が値範囲の外にある。"],
     [c("0x10000604"), "JsonUnknownValue", "定義されていない JSON オプションの Key を指定した（大文字・小文字の違いを含む）。"],
     [c("0x10000605"), "JsonKeyDuplication", "同じ Key を 2 回指定した。"],
@@ -301,7 +300,7 @@ def p_introduction(b):
     b.p(f"以降本プロバイダーを{SHORT}と表記します。本プロバイダーと温湿度計の全体構成図を以下に示します。")
     b.raw(FIGURE)
     b.note("本プロバイダーは個人プロジェクト「畦道（Azemichi）」による<strong>サードパーティ製</strong>のプロバイダーです。"
-           "SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブとは関係ありません。")
+           "SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブの公式製品ではなく、各社のサポート対象外です。")
 
     b.h(2, "link-introduction-flow", "処理フロー")
     b.p("処理フローを以下に示します。")
@@ -749,7 +748,7 @@ def p_mac(b):
         ["区切りなし", c(MAC_EXAMPLE.replace(":", ""))],
         ["小文字", c(MAC_EXAMPLE.lower())],
     ])
-    b.p(f"区切り文字の混在（{c('C1:23-45:67:89:AB')}）や桁の過不足は {c('0x10100300')} になります。")
+    b.p(f"区切り文字の混在（{c('C1:23-45:67:89:AB')}）や桁の過不足は、JSON オプションの値の誤り（{c('0x10000601')}、JsonInvalidValue）になります。")
     b.p(f"表記の違いを受け付けるのは MAC Address の値だけです。JSON オプションの Key と、その他の列挙値は大文字・小文字を区別します。"
         f"通知内容や一覧では、MAC アドレスを常に大文字のコロン区切り（{c(MAC_EXAMPLE)}）で返します。")
 
@@ -1039,7 +1038,7 @@ def index_body(pages):
     out = [f'<h1>目次</h1>',
            f"<p>{PROVIDER_NAME}（バージョン {VERSION}）のユーザーズガイドです。</p>",
            '<div class="admonition note"><p class="admonition-title">注釈</p><p>本プロバイダーは個人プロジェクト「畦道（Azemichi）」による'
-           "<strong>サードパーティ製</strong>のプロバイダーです。SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブとは関係ありません。</p></div>"]
+           "<strong>サードパーティ製</strong>のプロバイダーです。SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブの公式製品ではなく、各社のサポート対象外です。</p></div>"]
     caption = None
     for p in pages:
         if p.caption != caption:

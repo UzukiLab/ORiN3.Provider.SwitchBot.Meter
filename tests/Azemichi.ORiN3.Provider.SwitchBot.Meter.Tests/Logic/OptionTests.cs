@@ -140,11 +140,13 @@ public class ThermoHygrometerControllerOptionsTests
     [InlineData("C1:23-45:67:89:AB")]
     [InlineData("G1:23:45:67:89:AB")]
     [InlineData("C1.23.45.67.89.AB")]
-    public void MAC_の形式が不正なら_0x10100300(string mac)
+    public void MAC_の形式が不正なら共通コード_JsonInvalidValue(string mac)
     {
+        // An invalid option value: the common code, as the official providers do for an invalid "IP Address".
         var ex = J.Fails(() => ThermoHygrometerControllerOptions.Parse(J.Parse($$"""{"MAC Address":"{{mac}}"}""")));
-        Assert.Equal(0x10100300, ex.ResultCode);
-        Assert.Equal(ProviderResultCodes.InvalidMacAddress, ex.ResultCode);
+        Assert.Equal(0x10000601, ex.ResultCode);
+        Assert.Equal(ProviderResultCodes.JsonInvalidValue, ex.ResultCode);
+        Assert.Contains("MAC Address", ex.Message);
     }
 
     [Fact]

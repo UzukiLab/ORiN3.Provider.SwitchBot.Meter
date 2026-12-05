@@ -12,7 +12,7 @@
     <projectUrl>https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter</projectUrl>
     <repository type="git" url="https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter.git" />
     <description>Third-party ORiN3 provider for SwitchBot thermo-hygrometers (Meter series), by the Azemichi (畦道) project.
-Not affiliated with SwitchBot, the ORiN Consortium or DENSO WAVE.
+Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
 Replaces ORiN3.Provider.SwitchBot.Meter (renamed; new provider ID).
 
 - ORiN3.Provider.Core : 1.1.3

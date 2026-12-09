@@ -6,8 +6,8 @@ namespace ProviderSmokeTest;
 /// <summary>Command line of ProviderSmokeTest.</summary>
 internal sealed record SmokeOptions
 {
-    public const string DefaultProviderId = "EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0";
-    public const string DefaultVersion = "1.0.0-beta.2";
+    public const string DefaultProviderId = "712BDE73-863E-4146-9542-364715B7909B";
+    public const string DefaultVersion = "1.0.0-beta.3";
 
     public string? Mac { get; init; }
     public int Seconds { get; init; } = 120;
@@ -19,7 +19,7 @@ internal sealed record SmokeOptions
     public string ProviderId { get; init; } = DefaultProviderId;
     public string Version { get; init; } = DefaultVersion;
     /// <summary>Value sent as "@Version" (default "1.0.0"). Core 1.1.3 accepts it when the major matches and the minor is not above the
-    /// provider version in .orin3providerconfig (1.0.0-beta.2). ORiN3.Provider.Config 2.0.0 also uses "1.0.0" as the default option schema version.</summary>
+    /// provider version in .orin3providerconfig (1.0.0-beta.3). ORiN3.Provider.Config 2.0.0 also uses "1.0.0" as the default option schema version.</summary>
     public string OptionVersion { get; init; } = "1.0.0";
     public string AdapterName { get; init; } = "";
     public int StaleTimeoutSeconds { get; init; } = 300;
@@ -37,9 +37,9 @@ internal sealed record SmokeOptions
           --host H         RemoteEngine host (default 127.0.0.1)
           --port P         RemoteEngine port (default 7103)
           --https          use https for the RemoteEngine
-          --version V      provider version to wake up (default 1.0.0-beta.2)
+          --version V      provider version to wake up (default 1.0.0-beta.3)
           --option-version V  value sent as "@Version" (default 1.0.0)
-          --provider-id G  provider ID (default EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0)
+          --provider-id G  provider ID (default 712BDE73-863E-4146-9542-364715B7909B)
           --adapter NAME   "Adapter Name" (Linux only, e.g. hci0)
           --stale N        "Stale Timeout Seconds" (default 300)
           --help           this text

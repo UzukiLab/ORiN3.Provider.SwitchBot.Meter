@@ -15,6 +15,6 @@
     <PackageReference Include="Message.Client.ORiN3.RemoteEngine" Version="1.2.9" />
     <PackageReference Include="Message.Client.ORiN3.Provider" Version="1.1.3" />
     <ProjectReference Include="..\..\src\SwitchBot.Core\SwitchBot.Core.csproj" />
-    <InternalsVisibleTo Include="Azemichi.ORiN3.Provider.SwitchBot.Meter.Tests" />
+    <InternalsVisibleTo Include="UzukiLab.ORiN3.Provider.SwitchBot.Meter.Tests" />
   </ItemGroup>
 </Project>

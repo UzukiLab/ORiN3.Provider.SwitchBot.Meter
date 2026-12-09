@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 Hirota Touma
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party components
+
+The MIT License above applies only to the source code and assemblies authored by
+Hirota Touma (UzukiLab.ORiN3.Provider.SwitchBot.Meter, SwitchBot.*). This package also
+contains third-party components, each under its own license (see the _License
+folder in lib/net8.0). In particular, the ORiN3.Provider.Core related assemblies of DENSO WAVE
+INCORPORATED (ORiN3.Provider.Core*, Design.ORiN3.Provider.Core*, Colda.*,
+Message.Colda.Logging) are subject to DENSO WAVE's license agreement, not to the
+MIT License. The ORiN Consortium assemblies (Design.ORiN3.Common,
+Design.ORiN3.Provider, Message.ORiN3.Provider, ORiN3.Provider.Config) are under
+the MIT License of the ORiN Consortium.

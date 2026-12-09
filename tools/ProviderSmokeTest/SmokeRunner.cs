@@ -11,8 +11,8 @@ namespace ProviderSmokeTest;
 /// </summary>
 internal sealed class SmokeRunner
 {
-    public const string Ns = "Azemichi.ORiN3.Provider.SwitchBot.Meter.O3Object";
-    public const string Asm = "Azemichi.ORiN3.Provider.SwitchBot.Meter";
+    public const string Ns = "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object";
+    public const string Asm = "UzukiLab.ORiN3.Provider.SwitchBot.Meter";
 
     private readonly SmokeOptions _o;
     private readonly TextWriter _w;

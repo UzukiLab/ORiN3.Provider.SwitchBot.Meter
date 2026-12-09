@@ -31,7 +31,7 @@ jobs:
 
       # Pack before testing so that the package tests also check the .nupkg in out/.
       - name: Pack
-        run: dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter --configuration Release --no-build
+        run: dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter --configuration Release --no-build
 
       - name: Test
         run: dotnet test --configuration Release --no-build --logger "trx" --results-directory TestResults

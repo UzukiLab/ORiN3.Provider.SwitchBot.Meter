@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1. SwitchBot Meterプロバイダーエラーコード &mdash; SwitchBot Meter Provider</title>
+  <style>
+.template-tag{font-weight:bold;margin-top:1em}
+table.docutils{border-collapse:collapse}
+table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;vertical-align:top}
+</style>
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/css/Ref_theme.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/ja/_static/css/Custom.css" />
+  <style>.wy-side-nav-search>a,.wy-side-nav-search>div.version{color:#1D253E}</style>
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../../index.html" class="icon icon-home">SwitchBot Meter Provider</a>
+          <div class="version">1.0.0-beta.3</div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Navigation menu">
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-1/1_Introduction.html">1. はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">セットアップ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-2/2_SetupForApplicationDevelopment.html">1. セットアップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">クラスリファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_1_ClassReference.html">1. クラスリファレンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_2_SwitchBotMeterRootObjectClass.html">2. SwitchBotMeterRootObjectクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_3_BluetoothControllerClass.html">3. BluetoothControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_4_ThermoHygrometerControllerClass.html">4. ThermoHygrometerControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_5_TemperatureVariableClass.html">5. TemperatureVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_6_HumidityVariableClass.html">6. HumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_7_DewPointVariableClass.html">7. DewPointVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_8_SaturationDeficitVariableClass.html">8. SaturationDeficitVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_9_AbsoluteHumidityVariableClass.html">9. AbsoluteHumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_10_RssiVariableClass.html">10. RssiVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_11_LastReceivedVariableClass.html">11. LastReceivedVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_12_IsAliveVariableClass.html">12. IsAliveVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_13_BatteryVariableClass.html">13. BatteryVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_14_ModelVariableClass.html">14. ModelVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_15_SnapshotVariableClass.html">15. SnapshotVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_16_DiscoveredDevicesVariableClass.html">16. DiscoveredDevicesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_17_DeviceStatusesVariableClass.html">17. DeviceStatusesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_18_MeasurementReceivedEventClass.html">18. MeasurementReceivedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_19_AliveChangedEventClass.html">19. AliveChangedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-3/3_20_UnknownDeviceDetectedEventClass.html">20. UnknownDeviceDetectedEventクラス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">プロバイダーエラーコード</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. SwitchBot Meterプロバイダーエラーコード</a>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html">1. MACアドレスの指定フォーマット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html">2. 受信間隔と途絶判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_3_AppendixC_ProviderStateTransition.html">3. プロバイダーの状態遷移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_4_AppendixD_AboutBitFlags.html">4. ステータスのビットフラグについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_5_AppendixE_Formulas.html">5. 計算値の計算式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_6_AppendixF_ProviderId.html">6. ProviderID</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_7_AppendixG_OSSLicenses.html">7. OSSライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ManualLicenses.html">8. ドキュメント内使用ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CommonManual.html">9. ORiN3プロバイダー共通仕様マニュアル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">改訂履歴</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ReleaseNoteLink.html">1. プロバイダー改訂履歴</a></li>
+</ul>
+        </div>
+      </div>
+    </nav>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Mobile navigation menu"><a href="../../index.html">SwitchBot Meter Provider</a></nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+              <li class="breadcrumb-item active">1. SwitchBot Meterプロバイダーエラーコード</li>
+            </ul>
+            <div class="rst-breadcrumbs-buttons" role="navigation"><a href="../Chapter-3/3_20_UnknownDeviceDetectedEventClass.html" class="btn btn-neutral float-left" title="20. UnknownDeviceDetectedEventクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html" class="btn btn-neutral float-right" title="1. MACアドレスの指定フォーマット" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+          </div>
+          <div role="main" class="document">
+            <div itemprop="articleBody">
+<section>
+<span id="link-errors"></span><h1><span class="section-number">1. </span>SwitchBot Meterプロバイダーエラーコード</h1>
+<p>SwitchBot Meterプロバイダーには、以下の独自の ResultCode が存在します。エラーの原因と対策は、表示されたメッセージを確認してください。</p>
+<p>ResultCode に関しての説明、およびプロバイダーの共通的な ResultCode に関しては、「<a class="external reference" href="../../../../Common/ja/_src/Chapter-6/6_3_AppendixC_ResultCode.html">ORiN3共通マニュアル</a>」を参照してください。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>ResultCode</p></th><th class="head"><p>内容</p></th><th class="head"><p>備考</p></th></tr></thead><tbody><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10100200</span></code></p></td><td><p>Bluetooth アダプターが使えない場合に発生するエラー（アダプターが存在しない、電源がオフ、権限がない）</p></td><td><p>BluetoothController の ConnectAsync で発生します。メッセージに OS から返された理由が入ります。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10100201</span></code></p></td><td><p>スキャンの開始に失敗した場合に発生するエラー</p></td><td><p>BluetoothController の ConnectAsync で発生します。対応していない OS、OS 別のライブラリが見つからない、WinRT / BlueZ のエラーなどが原因です。</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10100202</span></code></p></td><td><p>同じ Bluetooth アダプターの BluetoothController がすでに存在する場合に発生するエラー</p></td><td><p>BluetoothController の生成時に発生します。Windows ではアダプター名にかかわらず 2 つ目の生成でエラーになります。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10100301</span></code></p></td><td><p>同じ MAC アドレスの ThermoHygrometerController がすでに存在する場合に発生するエラー</p></td><td><p>ThermoHygrometerController の生成時に発生します。</p></td></tr></tbody></table>
+<p>本プロバイダーでよく発生する、ORiN3 共通の ResultCode は以下のとおりです。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>ResultCode</p></th><th class="head"><p>名前</p></th><th class="head"><p>発生する主な場面</p></th></tr></thead><tbody><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000600</span></code></p></td><td><p>JsonElementNotFound</p></td><td><p>必須の JSON オプション（MAC Address など）が指定されていない。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000601</span></code></p></td><td><p>JsonInvalidValue</p></td><td><p>JSON オプションの型や列挙値が正しくない（例: "Temperature Unit": "celsius"）。MAC Address の形式が正しくない。</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000602</span></code></p></td><td><p>JsonInvalidValueRange</p></td><td><p>JSON オプションの値が値範囲の外にある。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000604</span></code></p></td><td><p>JsonUnknownValue</p></td><td><p>定義されていない JSON オプションの Key を指定した（大文字・小文字の違いを含む）。</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000605</span></code></p></td><td><p>JsonKeyDuplication</p></td><td><p>同じ Key を 2 回指定した。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000701</span></code></p></td><td><p>UnmatchVersion</p></td><td><p>@Version が合わない（メジャーバージョンが異なる、またはマイナーバージョンがプロバイダーより新しい）。</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000A03</span></code></p></td><td><p>CommunicationNotConnected</p></td><td><p>ConnectAsync していない ThermoHygrometerController の Variable から値を取得した。</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000A08</span></code></p></td><td><p>CommunicationAlreadyConnected</p></td><td><p>ConnectAsync 済みのコントローラーに、再度 ConnectAsync を実行した。</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x10000206</span></code></p></td><td><p>NotASettableVariable</p></td><td><p>Variable に SetValueAsync を実行した（本プロバイダーの Variable はすべて読み取り専用です）。</p></td></tr></tbody></table>
+</section>
+            </div>
+          </div>
+          <footer>
+            <div class="rst-footer-buttons" role="navigation"><a href="../Chapter-3/3_20_UnknownDeviceDetectedEventClass.html" class="btn btn-neutral float-left" title="20. UnknownDeviceDetectedEventクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html" class="btn btn-neutral float-right" title="1. MACアドレスの指定フォーマット" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+            <div role="contentinfo"><p>&#169; Copyright 2026, Hirota Touma.</p></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

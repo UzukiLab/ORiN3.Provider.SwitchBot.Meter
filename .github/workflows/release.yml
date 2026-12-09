@@ -1,7 +1,7 @@
 # Publish to nuget.org.
 #
 # Two ways to start it:
-# - push a version tag (v1.0.0-beta.2 etc.); the tag must match <Version> in Directory.Build.props, or
+# - push a version tag (v1.0.0-beta.3 etc.); the tag must match <Version> in Directory.Build.props, or
 # - run it by hand from the Actions tab ("Run workflow" on main); the tag v<Version> is created with the GitHub
 #   Release, and the run stops if that tag already exists.
 #
@@ -57,7 +57,7 @@ jobs:
         run: dotnet build --configuration Release --disable-build-servers
 
       - name: Pack
-        run: dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter --configuration Release --no-build
+        run: dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter --configuration Release --no-build
 
       - name: Test
         run: dotnet test --configuration Release --no-build

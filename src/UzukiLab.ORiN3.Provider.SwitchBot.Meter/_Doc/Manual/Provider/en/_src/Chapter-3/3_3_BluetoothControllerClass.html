@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3. BluetoothControllerクラス &mdash; SwitchBot Meter Provider</title>
+  <style>
+.template-tag{font-weight:bold;margin-top:1em}
+table.docutils{border-collapse:collapse}
+table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;vertical-align:top}
+</style>
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Ref_theme.css" />
+  <link rel="stylesheet" type="text/css" href="../../../../Common/en/_static/css/Custom.css" />
+  <style>.wy-side-nav-search>a,.wy-side-nav-search>div.version{color:#1D253E}</style>
+</head>
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          <a href="../../index.html" class="icon icon-home">SwitchBot Meter Provider</a>
+          <div class="version">1.0.0-beta.3</div>
+        </div>
+        <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Navigation menu">
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-1/1_Introduction.html">1. はじめに</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">セットアップ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-2/2_SetupForApplicationDevelopment.html">1. セットアップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">クラスリファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="3_1_ClassReference.html">1. クラスリファレンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_2_SwitchBotMeterRootObjectClass.html">2. SwitchBotMeterRootObjectクラス</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. BluetoothControllerクラス</a>
+<ul><li class="toctree-l2"><a class="reference internal" href="#link-bt-generation">3.1. BluetoothControllerの生成</a></li><li class="toctree-l2"><a class="reference internal" href="#link-bt-methods">3.2. メソッド</a></li></ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3_4_ThermoHygrometerControllerClass.html">4. ThermoHygrometerControllerクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_5_TemperatureVariableClass.html">5. TemperatureVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_6_HumidityVariableClass.html">6. HumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_7_DewPointVariableClass.html">7. DewPointVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_8_SaturationDeficitVariableClass.html">8. SaturationDeficitVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_9_AbsoluteHumidityVariableClass.html">9. AbsoluteHumidityVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_10_RssiVariableClass.html">10. RssiVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_11_LastReceivedVariableClass.html">11. LastReceivedVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_12_IsAliveVariableClass.html">12. IsAliveVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_13_BatteryVariableClass.html">13. BatteryVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_14_ModelVariableClass.html">14. ModelVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_15_SnapshotVariableClass.html">15. SnapshotVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_16_DiscoveredDevicesVariableClass.html">16. DiscoveredDevicesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_17_DeviceStatusesVariableClass.html">17. DeviceStatusesVariableクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_18_MeasurementReceivedEventClass.html">18. MeasurementReceivedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_19_AliveChangedEventClass.html">19. AliveChangedEventクラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_20_UnknownDeviceDetectedEventClass.html">20. UnknownDeviceDetectedEventクラス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">プロバイダーエラーコード</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-4/4_SwitchBotMeterProvidersErrorCode.html">1. SwitchBot Meterプロバイダーエラーコード</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_1_AppendixA_MacAddressFormat.html">1. MACアドレスの指定フォーマット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html">2. 受信間隔と途絶判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_3_AppendixC_ProviderStateTransition.html">3. プロバイダーの状態遷移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_4_AppendixD_AboutBitFlags.html">4. ステータスのビットフラグについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_5_AppendixE_Formulas.html">5. 計算値の計算式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_6_AppendixF_ProviderId.html">6. ProviderID</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter-5/5_7_AppendixG_OSSLicenses.html">7. OSSライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ManualLicenses.html">8. ドキュメント内使用ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CommonManual.html">9. ORiN3プロバイダー共通仕様マニュアル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">改訂履歴</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../ReleaseNoteLink.html">1. プロバイダー改訂履歴</a></li>
+</ul>
+        </div>
+      </div>
+    </nav>
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Mobile navigation menu"><a href="../../index.html">SwitchBot Meter Provider</a></nav>
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+            <ul class="wy-breadcrumbs">
+              <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+              <li class="breadcrumb-item active">3. BluetoothControllerクラス</li>
+            </ul>
+            <div class="rst-breadcrumbs-buttons" role="navigation"><a href="3_2_SwitchBotMeterRootObjectClass.html" class="btn btn-neutral float-left" title="2. SwitchBotMeterRootObjectクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_4_ThermoHygrometerControllerClass.html" class="btn btn-neutral float-right" title="4. ThermoHygrometerControllerクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+          </div>
+          <div role="main" class="document">
+            <div itemprop="articleBody">
+<section>
+<span id="link-bt"></span><h1><span class="section-number">3. </span>BluetoothControllerクラス</h1>
+<span id="link-bluetoothcontroller-class"></span>
+<p>PC の Bluetooth アダプター 1 つに対応する Controller クラスです。受信したアドバタイズを MAC アドレスごとに ThermoHygrometerController へ振り分けます。</p>
+<p>Controller クラスの生成方法は <a class="reference internal" href="#link-bt-generation"><span class="std std-ref">BluetoothControllerの生成</span></a> を参照してください。</p>
+<p>本クラスでサポートされるメソッドとプロパティは以下のとおりです。</p>
+<ul><li><p><strong>メソッド</strong><br>プロバイダー独自の動作をするメソッドです。その他、ORiN3共通のメソッドに関しては「<a class="external reference" href="../../../../Common/en/index.html">ORiN3共通マニュアル</a>」を参照してください。</p><table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名称</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>CreateControllerAsync</p></td><td><p>ThermoHygrometerController を生成します。</p></td><td><p><a class="reference internal" href="#link-bt-createcontrollerasync"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>CreateVariableAsync</p></td><td><p>Variable を生成します。</p></td><td><p><a class="reference internal" href="#link-bt-createvariableasync"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>CreateEventAsync</p></td><td><p>Event を生成します。</p></td><td><p><a class="reference internal" href="#link-bt-createeventasync"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>ConnectAsync</p></td><td><p>スキャンを開始します。</p></td><td><p><a class="reference internal" href="#link-bt-connectasync"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>DisconnectAsync</p></td><td><p>スキャンを停止します。</p></td><td><p><a class="reference internal" href="#link-bt-disconnectasync"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>OpenAsync / CloseAsync</p></td><td><p>ConnectAsync / DisconnectAsync と同じ動作をします。</p></td><td><p><a class="reference internal" href="#link-bt-openclose"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-even"><td><p>GetStatusAsync</p></td><td><p>インスタンスのステータス情報を取得します。</p></td><td><p><a class="reference internal" href="#link-bt-getstatusasync"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table></li><li><p><strong>プロパティ</strong><br>ORiN3共通のプロパティとなります。詳細は「<a class="external reference" href="../../../../Common/en/index.html">ORiN3共通マニュアル</a>」を参照してください。</p></li></ul>
+<span id="link-bt-generation"></span><h2><span class="section-number">3.1. </span>BluetoothControllerの生成<a class="headerlink" href="#link-bt-generation" title="この見出しへのパーマリンク"></a></h2>
+<p>RootObject の CreateControllerAsync メソッドにより、BluetoothController のインスタンスを生成できます。</p>
+<p class="template-tag">Controllerクラスの型名</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.BluetoothController, UzukiLab.ORiN3.Provider.SwitchBot.Meter"
+</pre></div></div>
+<p class="template-tag">JSONオプション</p>
+<p>JSON オプションに指定する項目を以下に示します。各項目は JSON 記法に則って Key と対応する Value を入力してください。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>Key</p></th><th class="head"><p>データ型</p></th><th class="head"><p>必須</p></th><th class="head"><p>説明</p></th><th class="head"><p>値範囲</p></th><th class="head"><p>デフォルト値</p></th></tr></thead><tbody><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">@Version</span></code></p></td><td><p>string</p></td><td><p>✓</p></td><td><p>対象となるプロバイダーバージョンです。<code class="docutils literal notranslate"><span class="pre">1.0.0</span></code> を指定します。</p></td><td><p></p></td><td><p></p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Active Scan Interval Seconds</span></code></p></td><td><p>number</p></td><td><p></p></td><td><p>電池残量と機種を取得するための短時間のアクティブスキャンを行う間隔（秒）です。<strong>Windows でのみ有効</strong>です（Linux では常にアクティブスキャンを行います）。0 を指定すると定期的なアクティブスキャンを行いません。</p></td><td><p>0~86,400</p></td><td><p>3,600</p></td></tr><tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Active Scan Duration Seconds</span></code></p></td><td><p>number</p></td><td><p></p></td><td><p>1 回のアクティブスキャンの長さ（秒）です。Windows でのみ有効です。Active Scan Interval Seconds（0 以外）より短い値を指定してください。</p></td><td><p>1~3,600</p></td><td><p>30</p></td></tr><tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Adapter Name</span></code></p></td><td><p>string</p></td><td><p></p></td><td><p>Linux で使用する Bluetooth アダプターの名前です（例: hci0）。未指定の場合は最初に見つかったアダプターを使用します。Windows では無視します。</p></td><td><p></p></td><td><p>""</p></td></tr></tbody></table>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>var channel = GrpcChannel.ForAddress($"http://127.0.0.1:12345/");
+var root = await ORiN3RootObject.AttachAsync(channel, ushort.MaxValue, CancellationToken.None);
+var btTypeName = "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.BluetoothController, UzukiLab.ORiN3.Provider.SwitchBot.Meter";
+var bluetooth = await root.CreateControllerAsync("Bluetooth", btTypeName, "{ \"@Version\": \"1.0.0\" }");
+</pre></div></div>
+<span id="link-bt-methods"></span><h2><span class="section-number">3.2. </span>メソッド<a class="headerlink" href="#link-bt-methods" title="この見出しへのパーマリンク"></a></h2>
+<span id="link-bt-createcontrollerasync"></span><h3><span class="section-number">3.2.1. </span>CreateControllerAsync<a class="headerlink" href="#link-bt-createcontrollerasync" title="この見出しへのパーマリンク"></a></h3>
+<p>BluetoothController に、温湿度計 1 台に対応する ThermoHygrometerController を追加します。同じ MAC アドレスの ThermoHygrometerController は、1 つの BluetoothController の下に 1 つだけ生成できます。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task&lt;IController&gt; CreateControllerAsync(
+    string name,
+    string typeName,
+    string option,
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>name</p></td><td><p>string</p></td><td><p>Controllerクラスのインスタンスに設定する名前です。任意の名前を指定します。</p></td></tr><tr class="row-odd"><td><p>typeName</p></td><td><p>string</p></td><td><p>Controllerの型を表す名前です。以下の値を指定します。<br><code class="docutils literal notranslate"><span class="pre">UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.ThermoHygrometerController, UzukiLab.ORiN3.Provider.SwitchBot.Meter</span></code></p></td></tr><tr class="row-even"><td><p>option</p></td><td><p>string</p></td><td><p>オプションを JSON 文字列で指定します。内容は各Controllerクラスの生成を参照してください。</p></td></tr><tr class="row-odd"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>IController</p></td><td><p>生成した Controller クラスのインスタンスです。</p></td></tr></tbody></table>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>var thTypeName = "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.ThermoHygrometerController, UzukiLab.ORiN3.Provider.SwitchBot.Meter";
+var meter = await bluetooth.CreateControllerAsync("Meter", thTypeName, "{ \"@Version\": \"1.0.0\", \"MAC Address\": \"C1:23:45:67:89:AB\" }");
+</pre></div></div>
+<span id="link-bt-createvariableasync"></span><h3><span class="section-number">3.2.2. </span>CreateVariableAsync<a class="headerlink" href="#link-bt-createvariableasync" title="この見出しへのパーマリンク"></a></h3>
+<p>BluetoothController に Variable を追加します。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task&lt;IVariable&lt;T&gt;&gt; CreateVariableAsync&lt;T&gt;(
+    string name,
+    string typeName,
+    string option,
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>name</p></td><td><p>string</p></td><td><p>Variableクラスのインスタンスに設定する名前です。任意の名前を指定します。</p></td></tr><tr class="row-odd"><td><p>typeName</p></td><td><p>string</p></td><td><p>Variableの型を表す名前です。以下の「《Variableクラス名》」部分を、生成する Variable クラス名で指定します。<br><code class="docutils literal notranslate"><span class="pre">UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.《Variableクラス名》, UzukiLab.ORiN3.Provider.SwitchBot.Meter</span></code></p></td></tr><tr class="row-even"><td><p>option</p></td><td><p>string</p></td><td><p>オプションを JSON 文字列で指定します。内容は各Variableクラスの生成を参照してください。</p></td></tr><tr class="row-odd"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>IVariable&lt;T&gt;</p></td><td><p>生成した Variable クラスのインスタンスです。</p></td></tr></tbody></table>
+<p>指定可能な Variable クラス名は以下のとおりです。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名称</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>DiscoveredDevicesVariable</p></td><td><p>object</p></td><td><p>ThermoHygrometerController が生成されていない温湿度計の一覧です。</p></td><td><p><a class="reference internal" href="3_16_DiscoveredDevicesVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr><tr class="row-odd"><td><p>DeviceStatusesVariable</p></td><td><p>object</p></td><td><p>ThermoHygrometerController を生成済みの温湿度計の受信状況の一覧です。</p></td><td><p><a class="reference internal" href="3_17_DeviceStatusesVariableClass.html"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table>
+<span id="link-bt-createeventasync"></span><h3><span class="section-number">3.2.3. </span>CreateEventAsync<a class="headerlink" href="#link-bt-createeventasync" title="この見出しへのパーマリンク"></a></h3>
+<p>BluetoothController に Event を追加します。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task&lt;IEvent&gt; CreateEventAsync(
+    string name,
+    string typeName,
+    string option,
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>name</p></td><td><p>string</p></td><td><p>Eventクラスのインスタンスに設定する名前です。任意の名前を指定します。</p></td></tr><tr class="row-odd"><td><p>typeName</p></td><td><p>string</p></td><td><p>Eventの型を表す名前です。以下の値を指定します。<br><code class="docutils literal notranslate"><span class="pre">UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Event.UnknownDeviceDetectedEvent, UzukiLab.ORiN3.Provider.SwitchBot.Meter</span></code></p></td></tr><tr class="row-even"><td><p>option</p></td><td><p>string</p></td><td><p>オプションを JSON 文字列で指定します。内容は各Eventクラスの生成を参照してください。</p></td></tr><tr class="row-odd"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>IEvent</p></td><td><p>生成した Event クラスのインスタンスです。</p></td></tr></tbody></table>
+<p>指定可能な Event クラス名は以下のとおりです。</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名称</p></th><th class="head"><p>説明</p></th><th class="head"><p>参照</p></th></tr></thead><tbody><tr class="row-even"><td><p>UnknownDeviceDetectedEvent</p></td><td><p>ThermoHygrometerController が生成されていない温湿度計を初めて受信したときに通知します。</p></td><td><p><a class="reference internal" href="3_20_UnknownDeviceDetectedEventClass.html"><span class="std std-ref">リンク</span></a></p></td></tr></tbody></table>
+<span id="link-bt-connectasync"></span><h3><span class="section-number">3.2.4. </span>ConnectAsync<a class="headerlink" href="#link-bt-connectasync" title="この見出しへのパーマリンク"></a></h3>
+<p>Bluetooth アダプターでアドバタイズのスキャンを開始します。BluetoothController のインスタンスの生成時には、まだスキャンを開始していません。温湿度計の値を取得するには、必ず本メソッドを実行してください。</p>
+<p>ConnectAsync 済みの場合、DisconnectAsync を実行しない限り本メソッドは失敗します（<code class="docutils literal notranslate"><span class="pre">0x10000A08</span></code>）。Bluetooth アダプターが使えない場合は <code class="docutils literal notranslate"><span class="pre">0x10100200</span></code>、スキャンの開始に失敗した場合は <code class="docutils literal notranslate"><span class="pre">0x10100201</span></code> が発生します。</p>
+<p>スキャン方式は OS によって異なります。詳細は <a class="reference internal" href="../Chapter-5/5_2_AppendixB_ReceptionAndStaleDetection.html"><span class="std std-ref">受信間隔と途絶判定</span></a> を参照してください。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task ConnectAsync(
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<p>なし</p>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>await bluetooth.ConnectAsync();
+</pre></div></div>
+<span id="link-bt-disconnectasync"></span><h3><span class="section-number">3.2.5. </span>DisconnectAsync<a class="headerlink" href="#link-bt-disconnectasync" title="この見出しへのパーマリンク"></a></h3>
+<p>スキャンを停止します。配下の ThermoHygrometerController は、すべて直ちに途絶（IsAlive = false）になります。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task DisconnectAsync(
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<p>なし</p>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>await bluetooth.DisconnectAsync();
+</pre></div></div>
+<span id="link-bt-openclose"></span><h3><span class="section-number">3.2.6. </span>OpenAsync / CloseAsync<a class="headerlink" href="#link-bt-openclose" title="この見出しへのパーマリンク"></a></h3>
+<p>OpenAsync は ConnectAsync と、CloseAsync は DisconnectAsync と同じ動作をします。書式、および引数は「<a class="external reference" href="../../../../Common/en/index.html">ORiN3共通マニュアル</a>」を参照してください。</p>
+<span id="link-bt-getstatusasync"></span><h3><span class="section-number">3.2.7. </span>GetStatusAsync<a class="headerlink" href="#link-bt-getstatusasync" title="この見出しへのパーマリンク"></a></h3>
+<p>インスタンスのステータス情報を取得します。</p>
+<p class="template-tag">書式</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task&lt;int&gt; GetStatusAsync(
+    CancellationToken token = default
+);
+</pre></div></div>
+<p class="template-tag">引数</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>名前</p></th><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>token</p></td><td><p>CancellationToken</p></td><td><p>本メソッドをキャンセルするためのキャンセルトークンです。省略時は、空のキャンセルトークンとなります。</p></td></tr></tbody></table>
+<p class="template-tag">戻り値</p>
+<table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>データ型</p></th><th class="head"><p>説明</p></th></tr></thead><tbody><tr class="row-even"><td><p>int</p></td><td><p>ステータス情報です。ステータス情報はビットフラグで格納されています。各ビットの詳細は <a class="reference internal" href="../Chapter-5/5_4_AppendixD_AboutBitFlags.html"><span class="std std-ref">ステータスのビットフラグについて</span></a> を参照してください。</p></td></tr></tbody></table>
+<p class="template-tag">使用例(C#)</p>
+<div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>var status = await bluetooth.GetStatusAsync();
+</pre></div></div>
+</section>
+            </div>
+          </div>
+          <footer>
+            <div class="rst-footer-buttons" role="navigation"><a href="3_2_SwitchBotMeterRootObjectClass.html" class="btn btn-neutral float-left" title="2. SwitchBotMeterRootObjectクラス" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a><a href="3_4_ThermoHygrometerControllerClass.html" class="btn btn-neutral float-right" title="4. ThermoHygrometerControllerクラス" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a></div>
+            <hr/>
+            <div role="contentinfo"><p>&#169; Copyright 2026, Hirota Touma.</p></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

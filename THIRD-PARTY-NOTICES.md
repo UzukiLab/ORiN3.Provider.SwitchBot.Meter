@@ -1,11 +1,11 @@
 # Third-party notices
 
 The MIT License in [LICENSE](LICENSE) applies only to the source code in this repository and to the assemblies built
-from it (`Azemichi.ORiN3.Provider.SwitchBot.Meter`, `SwitchBot.*`), authored by Hirota Touma.
+from it (`UzukiLab.ORiN3.Provider.SwitchBot.Meter`, `SwitchBot.*`), authored by Hirota Touma.
 
 This repository does **not** contain any third-party binaries. They are restored from nuget.org at build time and are
 bundled into the provider package (`lib/net8.0`). Each component keeps its own license; the license texts are shipped
-in [`src/Azemichi.ORiN3.Provider.SwitchBot.Meter/_License`](src/Azemichi.ORiN3.Provider.SwitchBot.Meter/_License)
+in [`src/UzukiLab.ORiN3.Provider.SwitchBot.Meter/_License`](src/UzukiLab.ORiN3.Provider.SwitchBot.Meter/_License)
 and in the package under `lib/net8.0/_License`.
 
 ## DENSO WAVE INCORPORATED (not MIT)

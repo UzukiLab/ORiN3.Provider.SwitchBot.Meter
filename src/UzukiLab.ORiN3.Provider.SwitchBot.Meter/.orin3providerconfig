@@ -1,0 +1,349 @@
+{
+  "providerPath": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.dll",
+  "version": "1.0.0-beta.3",
+  "providerId": "712BDE73-863E-4146-9542-364715B7909B",
+  "providerName": "SwitchBot Meter Provider",
+  "manual": {
+    "default": "./_Doc/Manual/Provider/en/index.html",
+    "ja-JP": "./_Doc/Manual/Provider/ja/index.html"
+  },
+  "license": {
+    "default": "./_License"
+  },
+  "author": "Hirota Touma",
+  "comment": {
+    "default": "A provider that receives SwitchBot thermo-hygrometer (Meter series) advertisements with the PC's Bluetooth and provides temperature, humidity and derived values.",
+    "ja-JP": "PCのBluetoothでSwitchBot温湿度計（Meterシリーズ）のアドバタイズを受信し、温度・湿度と露点・飽差などの計算値を提供するプロバイダです。"
+  },
+  "classInfos": [
+    {
+      "id": "F6AD2DCF-FCDB-4D9F-9F3B-C54024B581E7",
+      "orin3ObjectType": "ORiN3Controller",
+      "displayName": "Bluetooth Controller",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.BluetoothController, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Bluetooth receiver (one Bluetooth adapter of this PC). ConnectAsync starts scanning for SwitchBot Meter advertisements and DisconnectAsync stops it.",
+        "ja-JP": "Bluetooth受信機（このPCのBluetoothアダプター1つ）です。ConnectAsyncでSwitchBot温湿度計のアドバタイズの受信（スキャン）を開始し、DisconnectAsyncで停止します。"
+      },
+      "parents": [
+        "Root"
+      ],
+      "options": [
+        {
+          "name": "Active Scan Interval Seconds",
+          "optional": true,
+          "default": 3600,
+          "comment": {
+            "default": "Interval of the periodic short active scan that reads battery level and model (Windows only; Linux always scans actively). 0 disables the periodic scan. Default 3600.",
+            "ja-JP": "電池残量と機種を読むための短時間アクティブスキャンを行う間隔（秒）。Windowsのみ有効（Linuxは常時アクティブ）。0で定期スキャンなし。既定3600。"
+          },
+          "rule": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          }
+        },
+        {
+          "name": "Active Scan Duration Seconds",
+          "optional": true,
+          "default": 30,
+          "comment": {
+            "default": "Length of one active scan in seconds (Windows only). Must be shorter than Active Scan Interval Seconds. Default 30.",
+            "ja-JP": "1回のアクティブスキャンの長さ（秒）。Windowsのみ有効。Active Scan Interval Seconds より短くしてください。既定30。"
+          },
+          "rule": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          }
+        },
+        {
+          "name": "Adapter Name",
+          "optional": true,
+          "default": "",
+          "comment": {
+            "default": "Bluetooth adapter name on Linux (e.g. hci0). Empty means the first adapter. Ignored on Windows.",
+            "ja-JP": "Linuxで使うBluetoothアダプター名（例 hci0）。空なら最初のアダプター。Windowsでは無視します。"
+          },
+          "rule": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B85E275E-4FDA-48AF-8E71-843390EDB331",
+      "orin3ObjectType": "ORiN3Controller",
+      "displayName": "Thermo Hygrometer Controller",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Controller.ThermoHygrometerController, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "One SwitchBot thermo-hygrometer (Meter series) identified by its MAC address. ConnectAsync starts receiving its values and notifications.",
+        "ja-JP": "SwitchBot温湿度計（Meterシリーズ）1台です。MACアドレスで指定します。ConnectAsyncでこの温湿度計の値の受信と通知を開始します。"
+      },
+      "parents": [
+        "F6AD2DCF-FCDB-4D9F-9F3B-C54024B581E7"
+      ],
+      "options": [
+        {
+          "name": "MAC Address",
+          "comment": {
+            "default": "MAC address of the thermo-hygrometer, e.g. C1:23:45:67:89:AB. AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF and AABBCCDDEEFF are accepted in upper or lower case.",
+            "ja-JP": "温湿度計のMACアドレス（例 C1:23:45:67:89:AB）。AA:BB:CC:DD:EE:FF、AA-BB-CC-DD-EE-FF、AABBCCDDEEFF の形式を、大文字・小文字どちらでも受け付けます。"
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^\\s*([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\\s*$|^\\s*([0-9A-Fa-f]{2}-){5}[0-9A-Fa-f]{2}\\s*$|^\\s*[0-9A-Fa-f]{12}\\s*$"
+          }
+        },
+        {
+          "name": "Stale Timeout Seconds",
+          "optional": true,
+          "default": 300,
+          "comment": {
+            "default": "If nothing is received for this many seconds the meter is regarded as lost and its values become null. Default 300.",
+            "ja-JP": "この秒数受信がなければ途絶とみなし、値を null にします。既定300。"
+          },
+          "rule": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 86400
+          }
+        },
+        {
+          "name": "Temperature Unit",
+          "optional": true,
+          "default": "Celsius",
+          "comment": {
+            "default": "Unit of Temperature and DewPoint: Celsius (default) or Fahrenheit. Case-sensitive.",
+            "ja-JP": "Temperature と DewPoint の単位。Celsius（既定）または Fahrenheit。大文字小文字を区別します。"
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^(Celsius|Fahrenheit)$"
+          }
+        },
+        {
+          "name": "Saturation Deficit Unit",
+          "optional": true,
+          "default": "g/m3",
+          "comment": {
+            "default": "Unit of SaturationDeficit: g/m3 (humidity deficit, default) or kPa (vapour pressure deficit, VPD). Case-sensitive.",
+            "ja-JP": "SaturationDeficit の単位。g/m3（飽差、既定）または kPa（VPD）。大文字小文字を区別します。"
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^(g/m3|kPa)$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5F83A548-AC26-45B2-99AF-82CAEC8FBDBA",
+      "orin3ObjectType": "ORiN3NullableDoubleVariable",
+      "displayName": "Temperature Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.TemperatureVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Temperature (unit: Temperature Unit of the parent). null while lost or before the first reception.",
+        "ja-JP": "温度（単位は親の Temperature Unit）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "EAB39422-D89C-41B0-91C3-6CDBC7683739",
+      "orin3ObjectType": "ORiN3NullableDoubleVariable",
+      "displayName": "Humidity Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.HumidityVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Relative humidity (%). null while lost or before the first reception.",
+        "ja-JP": "相対湿度（%）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "D64105BE-C02D-403B-A221-9EEDF9030A95",
+      "orin3ObjectType": "ORiN3NullableDoubleVariable",
+      "displayName": "Dew Point Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DewPointVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Dew point (unit: Temperature Unit of the parent). null while lost.",
+        "ja-JP": "露点（単位は親の Temperature Unit）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "6D4D0C97-AB95-4BEE-86CF-145624129DD8",
+      "orin3ObjectType": "ORiN3NullableDoubleVariable",
+      "displayName": "Saturation Deficit Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.SaturationDeficitVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Saturation deficit (unit: Saturation Deficit Unit of the parent, g/m3 or kPa). null while lost.",
+        "ja-JP": "飽差（単位は親の Saturation Deficit Unit、g/m3 または kPa）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "42B10C6E-01C2-43AC-A9B0-EDEB5750D2CF",
+      "orin3ObjectType": "ORiN3NullableDoubleVariable",
+      "displayName": "Absolute Humidity Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.AbsoluteHumidityVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Absolute humidity (g/m3). null while lost.",
+        "ja-JP": "絶対湿度（g/m3）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "DE5EA78C-0C21-45E9-A039-2D4C45D07569",
+      "orin3ObjectType": "ORiN3NullableInt32Variable",
+      "displayName": "RSSI Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.RssiVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "RSSI of the last advertisement (dBm). null while lost.",
+        "ja-JP": "最後に受信したアドバタイズのRSSI（dBm）。途絶中・未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "7CD0CA86-8629-42B2-8AC6-BE36EB1A9879",
+      "orin3ObjectType": "ORiN3NullableDateTimeVariable",
+      "displayName": "Last Received Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.LastReceivedVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Date and time (UTC) of the last temperature/humidity reception. Kept while lost; null before the first reception.",
+        "ja-JP": "最後に温湿度を受信した日時（UTC）。途絶中も最後の受信日時を返します。未受信は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "3831D397-750E-41D6-9F8F-4A3E0D41EE79",
+      "orin3ObjectType": "ORiN3BoolVariable",
+      "displayName": "Is Alive Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.IsAliveVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "true if the meter was received within Stale Timeout Seconds.",
+        "ja-JP": "Stale Timeout Seconds 以内に受信していれば true。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "5E832D61-CA63-47CC-8082-27F071B78C67",
+      "orin3ObjectType": "ORiN3NullableInt32Variable",
+      "displayName": "Battery Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.BatteryVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Battery level (%) read by active scans. null while lost and until the next active scan.",
+        "ja-JP": "電池残量（%、アクティブスキャンで取得）。途絶中と、次に取得できるまでは null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "04B67972-9243-433C-83D0-0081D49DC9F1",
+      "orin3ObjectType": "ORiN3StringVariable",
+      "displayName": "Model Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.ModelVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Model name: Meter, IndoorOutdoorThermoHygrometer, MeterPlus, MeterPro, MeterProCO2 or Unknown. null until read by an active scan and while lost.",
+        "ja-JP": "機種名（Meter / IndoorOutdoorThermoHygrometer / MeterPlus / MeterPro / MeterProCO2 / Unknown）。アクティブスキャンで取得するまでと途絶中は null。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "2E40A1E2-B555-4DB8-B6B8-243012DB9C36",
+      "orin3ObjectType": "ORiN3ObjectVariable",
+      "displayName": "Snapshot Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.SnapshotVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "All values of one reception as a dictionary: IsAlive, Time, Temperature, Humidity, DewPoint, SaturationDeficit, Rssi, Battery, BatteryTime, Model.",
+        "ja-JP": "同一受信時点の値の組（Dictionary）: IsAlive, Time, Temperature, Humidity, DewPoint, SaturationDeficit, Rssi, Battery, BatteryTime, Model。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "11021464-D19E-4A55-B486-208214BA7EE8",
+      "orin3ObjectType": "ORiN3ObjectVariable",
+      "displayName": "Discovered Devices Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DiscoveredDevicesVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Array of SwitchBot thermo-hygrometers heard but without a ThermoHygrometerController. Each element: MacAddress, Model, Rssi, LastReceived.",
+        "ja-JP": "受信したがThermoHygrometerControllerが作られていないSwitchBot温湿度計の配列。各要素は MacAddress, Model, Rssi, LastReceived。"
+      },
+      "parents": [
+        "F6AD2DCF-FCDB-4D9F-9F3B-C54024B581E7"
+      ]
+    },
+    {
+      "id": "0C0313EA-4BDF-4155-9A5B-435FE5855D0B",
+      "orin3ObjectType": "ORiN3ObjectVariable",
+      "displayName": "Device Statuses Variable",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Variable.DeviceStatusesVariable, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Array of the status of every registered thermo-hygrometer. Each element: MacAddress, IsAlive, LastReceived, Rssi.",
+        "ja-JP": "登録済み（ThermoHygrometerControllerあり）全台の死活の配列。各要素は MacAddress, IsAlive, LastReceived, Rssi。"
+      },
+      "parents": [
+        "F6AD2DCF-FCDB-4D9F-9F3B-C54024B581E7"
+      ]
+    },
+    {
+      "id": "42A86DF9-F715-4F2E-9699-F7D017963E24",
+      "orin3ObjectType": "ORiN3Event",
+      "displayName": "Measurement Received Event",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Event.MeasurementReceivedEvent, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Notified on every temperature/humidity reception while connected: Time, Temperature, Humidity, DewPoint, SaturationDeficit, Rssi. On Windows the interval is a few seconds to about a minute.",
+        "ja-JP": "接続中、温湿度を受信するたびに通知します: Time, Temperature, Humidity, DewPoint, SaturationDeficit, Rssi。Windowsでは通知間隔が数秒〜1分程度になります。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "0A2CADD8-0BE0-46ED-BCFF-364D4024E404",
+      "orin3ObjectType": "ORiN3Event",
+      "displayName": "Alive Changed Event",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Event.AliveChangedEvent, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Notified once when IsAlive changes (receiving / lost): Time, IsAlive, LastReceived.",
+        "ja-JP": "IsAlive が切り替わったとき（受信中⇔途絶）に1回通知します: Time, IsAlive, LastReceived。"
+      },
+      "parents": [
+        "B85E275E-4FDA-48AF-8E71-843390EDB331"
+      ]
+    },
+    {
+      "id": "6B268153-820D-4D06-A7D8-C471FC0A190C",
+      "orin3ObjectType": "ORiN3Event",
+      "displayName": "Unknown Device Detected Event",
+      "typeName": "UzukiLab.ORiN3.Provider.SwitchBot.Meter.O3Object.Event.UnknownDeviceDetectedEvent, UzukiLab.ORiN3.Provider.SwitchBot.Meter",
+      "comment": {
+        "default": "Notified once per device when a SwitchBot thermo-hygrometer without a ThermoHygrometerController is first received: Time, MacAddress, Rssi, Model.",
+        "ja-JP": "ThermoHygrometerControllerが無いSwitchBot温湿度計を初めて受信したときに1回通知します: Time, MacAddress, Rssi, Model。"
+      },
+      "parents": [
+        "F6AD2DCF-FCDB-4D9F-9F3B-C54024B581E7"
+      ]
+    }
+  ]
+}

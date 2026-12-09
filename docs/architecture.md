@@ -7,7 +7,7 @@
 
 ```mermaid
 flowchart TB
-    subgraph ORiN3["ORiN3 層（薄い層） — Azemichi.ORiN3.Provider.SwitchBot.Meter"]
+    subgraph ORiN3["ORiN3 層（薄い層） — UzukiLab.ORiN3.Provider.SwitchBot.Meter"]
         O3[Root / Controllers / Variables / Events]
     end
     subgraph Logic["SwitchBot.Meter.ProviderLogic（ORiN3 に依存しない）"]

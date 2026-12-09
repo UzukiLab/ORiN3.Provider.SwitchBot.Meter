@@ -1,0 +1,89 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- SwitchBot Meter ORiN3 provider (設計書 v0.6). ASP.NET Core gRPC server like the official providers
+       (AspNetCoreInitHelper). The ORiN3 classes are thin; the logic lives in SwitchBot.Meter.ProviderLogic.
+       The OS BLE backends are not referenced: they are published next to the DLL and chosen at run time by
+       SwitchBot.Ble.Loader (設計書 2章 案A). No install scripts. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>UzukiLab.ORiN3.Provider.SwitchBot.Meter</AssemblyName>
+    <RootNamespace>UzukiLab.ORiN3.Provider.SwitchBot.Meter</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NU1603: Core 1.1.3 asks for Colda.* versions that nuget.org resolves to the next patch. -->
+    <NoWarn>$(NoWarn);NU1603;NU5100;NU5118</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>false</SelfContained>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <!-- Core and Core.AspNetCore both ship the same _License/dotNet Platform/LICENSE as content. -->
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+    <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
+    <SBDeployBackends Condition="'$(SBDeployBackends)' == ''">true</SBDeployBackends>
+    <!-- dotnet pack: the package is laid out like the official ones (lib/net8.0/ = publish output) by the targets below. -->
+    <IsPackable>true</IsPackable>
+    <NuspecFile>UzukiLab.ORiN3.Provider.SwitchBot.Meter.nuspec</NuspecFile>
+    <SBStageDir>$(MSBuildProjectDirectory)/obj/package-stage/</SBStageDir>
+    <NuspecBasePath>$(SBStageDir)</NuspecBasePath>
+    <NuspecProperties>version=$(Version)</NuspecProperties>
+    <!-- .orin3providerconfig starts with a dot: NuGet excludes it unless NoDefaultExcludes (GeoLibrary does the same). -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildProjectDirectory)/../../out/</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ORiN3.Provider.Core" Version="1.1.3" />
+    <PackageReference Include="ORiN3.Provider.Core.AspNetCore" Version="1.1.3" />
+    <ProjectReference Include="..\SwitchBot.Meter.ProviderLogic\SwitchBot.Meter.ProviderLogic.csproj" />
+    <InternalsVisibleTo Include="UzukiLab.ORiN3.Provider.SwitchBot.Meter.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update=".orin3providerconfig" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="_Doc\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="_License\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="LICENSE.txt" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+    <None Update="Readme.md" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <!-- OS backends: RID win-* → Windows only, linux-* → Linux only, no RID (the package) → both. -->
+  <PropertyGroup>
+    <_SBDeployWin Condition="'$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('win'))">true</_SBDeployWin>
+    <_SBDeployLinux Condition="'$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('linux'))">true</_SBDeployLinux>
+  </PropertyGroup>
+
+  <Target Name="_SBDeployBackendsTo">
+    <Error Condition="'$(_SBBackendDir)' == ''" Text="_SBBackendDir is not set." />
+    <MSBuild Condition="'$(_SBDeployWin)' == 'true'" Projects="..\SwitchBot.Ble.Windows\SwitchBot.Ble.Windows.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(_SBBackendDir)" RemoveProperties="RuntimeIdentifier;SelfContained;SBDeployBackends;NuspecFile;NuspecBasePath;NuspecProperties;PackageOutputPath" />
+    <MSBuild Condition="'$(_SBDeployLinux)' == 'true'" Projects="..\SwitchBot.Ble.Linux\SwitchBot.Ble.Linux.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(_SBBackendDir)" RemoveProperties="RuntimeIdentifier;SelfContained;SBDeployBackends;NuspecFile;NuspecBasePath;NuspecProperties;PackageOutputPath" />
+  </Target>
+
+  <Target Name="DeployBleBackendsAfterBuild" AfterTargets="Build" Condition="'$(SBDeployBackends)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="_SBDeployBackendsTo" Properties="_SBBackendDir=$(TargetDir)" />
+  </Target>
+
+  <Target Name="DeployBleBackendsAfterPublish" AfterTargets="Publish" Condition="'$(SBDeployBackends)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="_SBDeployBackendsTo"
+             Properties="_SBBackendDir=$([System.IO.Path]::GetFullPath('$(PublishDir)'))" />
+  </Target>
+
+  <!-- The package uses the Windows apphost (see SBStagePackage). Restore it explicitly so that packing also works on a
+       clean Linux machine (CI), where restore would otherwise fetch only the apphost of the build machine. -->
+  <ItemGroup>
+    <PackageDownload Include="Microsoft.NETCore.App.Host.win-x64" Version="[$(BundledNETCoreAppPackageVersion)]" />
+  </ItemGroup>
+
+  <!-- Package staging: publish (with both backends) into obj/package-stage/lib/net8.0/, plus LICENSE.txt and Readme.md.
+       The apphost is the Windows one (UzukiLab.ORiN3.Provider.SwitchBot.Meter.exe) like the official packages; on Linux the
+       provider runs as `dotnet UzukiLab.ORiN3.Provider.SwitchBot.Meter.dll`. -->
+  <Target Name="SBStagePackage" BeforeTargets="GenerateNuspec">
+    <RemoveDir Directories="$(SBStageDir)" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(SBStageDir)lib/net8.0/;NoBuild=false;_SBStaging=true;DefaultAppHostRuntimeIdentifier=win-x64" />
+    <Copy SourceFiles="LICENSE.txt;Readme.md" DestinationFolder="$(SBStageDir)" />
+    <ItemGroup>
+      <_SBStageJunk Include="$(SBStageDir)lib/net8.0/**/*.pdb;$(SBStageDir)lib/net8.0/SwitchBot.*.xml" />
+    </ItemGroup>
+    <Delete Files="@(_SBStageJunk)" />
+  </Target>
+</Project>

@@ -1,17 +1,17 @@
-# Azemichi.ORiN3.Provider.SwitchBot.Meter
+# UzukiLab.ORiN3.Provider.SwitchBot.Meter
 
-[![CI](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
+[![CI](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
 
 日本語 | [English](README.en.md)
 
 PC の Bluetooth で SwitchBot 温湿度計（Meter シリーズ）の BLE アドバタイズを受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値、
 RSSI・電池残量・機種を [ORiN3](https://orin.jp/) の Variable / Event として提供する**サードパーティ製**のプロバイダーです。
 
-> 個人プロジェクト「畦道（Azemichi）」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブの公式製品ではなく、各社のサポート対象外です。
+> 個人プロジェクト「Uzuki Lab」の成果物です。SwitchBot 社、ORiN 協議会、デンソーウェーブの公式製品ではなく、各社のサポート対象外です。
 
-- NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
-- プロバイダー ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`
-- 状態: ベータ版（`1.0.0-beta.2`）
+- NuGet: [`UzukiLab.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/UzukiLab.ORiN3.Provider.SwitchBot.Meter)
+- プロバイダー ID: `712BDE73-863E-4146-9542-364715B7909B`
+- 状態: ベータ版（`1.0.0-beta.3`）
 
 ## 特長
 
@@ -45,7 +45,7 @@ Root
 
 - BluetoothController が PC の Bluetooth アダプター 1 つを表し、その下に温湿度計 1 台ごとの ThermoHygrometerController を作ります。
 - オプション、ステータスのビット、エラーコードの詳細は、プロバイダーマニュアル
-  （`src/Azemichi.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/ja/index.html`）を参照してください。
+  （`src/UzukiLab.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/ja/index.html`）を参照してください。
 - 内部の構成とクラス図は [docs/architecture.md](docs/architecture.md) にあります。
 
 ## インストール
@@ -53,7 +53,7 @@ Root
 ORiN3 の署名がないパッケージのため、ORiN3 Remote Engine の CLI で `-fs` オプションを付けてインストールします。
 
 ```
-orin3.remoteengine prov install <パス>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg -fs
+orin3.remoteengine prov install <パス>\UzukiLab.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.3.nupkg -fs
 ```
 
 ## ビルドとテスト
@@ -61,8 +61,8 @@ orin3.remoteengine prov install <パス>\Azemichi.ORiN3.Provider.SwitchBot.Meter
 .NET 8 SDK が必要です。Windows 用の部分も Linux 上でビルドできます（`EnableWindowsTargeting`）。
 
 ```
-dotnet test Azemichi.ORiN3.Provider.SwitchBot.Meter.sln
-dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
+dotnet test UzukiLab.ORiN3.Provider.SwitchBot.Meter.sln
+dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
 
 テストのほとんどは偽の BLE 受信部品を使うので、Bluetooth のない環境でも動きます。
@@ -76,7 +76,7 @@ GitHub Actions で、push のたびにビルドとテストを行い、バージ
 | `src/SwitchBot.Core` | SwitchBot のアドバタイズの解析と、露点などの計算（ORiN3 に依存しない） |
 | `src/SwitchBot.Ble.*` | BLE 受信：抽象、Windows（WinRT）、Linux（D-Bus 経由の BlueZ）、実行時の読み込み |
 | `src/SwitchBot.Meter.ProviderLogic` | ORiN3 に依存しないプロバイダーのロジック |
-| `src/Azemichi.ORiN3.Provider.SwitchBot.Meter` | ORiN3 層（薄い層）、`.orin3providerconfig`、マニュアル、パッケージ定義 |
+| `src/UzukiLab.ORiN3.Provider.SwitchBot.Meter` | ORiN3 層（薄い層）、`.orin3providerconfig`、マニュアル、パッケージ定義 |
 | `tests/` | xUnit のテスト |
 | `tools/BleProbe` | BLE の受信を確認するコマンドラインツール |
 | `tools/ProviderSmokeTest` | ローカルの ORiN3 Remote Engine 経由で実機を確認するツール |

@@ -1,6 +1,6 @@
-# Azemichi.ORiN3.Provider.SwitchBot.Meter
+# UzukiLab.ORiN3.Provider.SwitchBot.Meter
 
-[![CI](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/azemichi-labs/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
+[![CI](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
 
 [日本語](README.md) | English
 
@@ -8,11 +8,11 @@ A **third-party** [ORiN3](https://orin.jp/) provider that receives BLE advertise
 (Meter series) with the PC's Bluetooth adapter and provides temperature, humidity, dew point, saturation deficit,
 absolute humidity, RSSI, battery level and model as ORiN3 Variables and Events.
 
-> Part of the personal project **Azemichi (畦道)**. Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
+> Part of the personal project **Uzuki Lab**. Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
 
-- NuGet: [`Azemichi.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/Azemichi.ORiN3.Provider.SwitchBot.Meter)
-- Provider ID: `EF3AD9B9-B20B-4FB1-B852-CCA74557F2A0`
-- Status: beta (`1.0.0-beta.2`)
+- NuGet: [`UzukiLab.ORiN3.Provider.SwitchBot.Meter`](https://www.nuget.org/packages/UzukiLab.ORiN3.Provider.SwitchBot.Meter)
+- Provider ID: `712BDE73-863E-4146-9542-364715B7909B`
+- Status: beta (`1.0.0-beta.3`)
 
 ## Supported environments
 
@@ -29,7 +29,7 @@ Linux has been tested with automated tests only; real hardware (e.g. Raspberry P
 The package is not signed by the ORiN3 signing scheme, so the ORiN3 Remote Engine CLI needs the `-fs` option:
 
 ```
-orin3.remoteengine prov install <path>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.2.nupkg -fs
+orin3.remoteengine prov install <path>\UzukiLab.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.3.nupkg -fs
 ```
 
 ## Build and test
@@ -37,13 +37,13 @@ orin3.remoteengine prov install <path>\Azemichi.ORiN3.Provider.SwitchBot.Meter.1
 Requires the .NET 8 SDK.
 
 ```
-dotnet test Azemichi.ORiN3.Provider.SwitchBot.Meter.sln
-dotnet pack src/Azemichi.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
+dotnet test UzukiLab.ORiN3.Provider.SwitchBot.Meter.sln
+dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
 
 GitHub Actions builds and tests every push and publishes to nuget.org when a version tag is pushed (see [docs/release.md](docs/release.md), in Japanese).
 
-The provider manual (`src/Azemichi.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/`) and the
+The provider manual (`src/UzukiLab.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/`) and the
 [architecture page](docs/architecture.md) are written in Japanese.
 
 ## License

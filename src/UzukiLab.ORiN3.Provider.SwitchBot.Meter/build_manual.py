@@ -214,7 +214,7 @@ STATUS_TH = [
 
 ERRORS = [
     [c("0x10100200"), "Bluetooth アダプターが使えない場合に発生するエラー（アダプターが存在しない、電源がオフ、権限がない）", "BluetoothController の ConnectAsync で発生します。メッセージに OS から返された理由が入ります。"],
-    [c("0x10100201"), "スキャンの開始に失敗した場合に発生するエラー", "BluetoothController の ConnectAsync で発生します。対応していない OS、OS 別のライブラリが見つからない、WinRT / BlueZ のエラーなどが原因です。"],
+    [c("0x10100201"), "スキャンの開始に失敗した場合に発生するエラー", "BluetoothController の ConnectAsync で発生します。原因は、対応していない OS であること、OS 別のライブラリが見つからないこと、WinRT / BlueZ のエラーなどです。"],
     [c("0x10100202"), "同じ Bluetooth アダプターの BluetoothController がすでに存在する場合に発生するエラー", "BluetoothController の生成時に発生します。Windows ではアダプター名にかかわらず 2 つ目の生成でエラーになります。"],
     [c("0x10100301"), "同じ MAC アドレスの ThermoHygrometerController がすでに存在する場合に発生するエラー", "ThermoHygrometerController の生成時に発生します。"],
 ]
@@ -298,7 +298,7 @@ def p_introduction(b):
     b.raw(f'<span id="link-introduction"></span>')
     b.p(f"本書は、SwitchBot 社製の温湿度計（Meter シリーズ）が送信する Bluetooth Low Energy のアドバタイズを PC の Bluetooth で受信し、"
         "温度・湿度と、露点・飽差・絶対湿度などの計算値を取得するプロバイダーのユーザーズガイドです。")
-    b.p(f"以降本プロバイダーを{SHORT}と表記します。本プロバイダーと温湿度計の全体構成図を以下に示します。")
+    b.p(f"以降、本プロバイダーを{SHORT}と表記します。本プロバイダーと温湿度計の全体構成図を以下に示します。")
     b.raw(FIGURE)
     b.note("本プロバイダーは個人プロジェクト「Uzuki Lab」による<strong>サードパーティ製</strong>のプロバイダーです。"
            "SwitchBot 社、ORiN 協議会、株式会社デンソーウェーブの公式製品ではなく、各社のサポート対象外です。")
@@ -328,7 +328,7 @@ var temperature = await meter.CreateVariableAsync<double?>("Temperature",
 double? value = await temperature.GetValueAsync();""")
 
     b.h(2, "link-introduction-target", "ターゲット")
-    b.p("本プロバイダーが対象とする機種は以下のとおりです。機種は、アドバタイズに含まれる機種バイトで判別します。")
+    b.p("本プロバイダーが対象とする機種は以下のとおりです。機種はアドバタイズに含まれる機種バイトで判別します。")
     b.table(["機種", "機種バイト", "対応状況"], [
         ["温湿度計（Meter）", c("T"), "対応（実機で確認済み）"],
         ["防水温湿度計（Indoor/Outdoor Thermo-Hygrometer）", c("w"), "対応（実機で確認済み）"],
@@ -357,7 +357,7 @@ double? value = await temperature.GetValueAsync();""")
 
 def p_setup(b):
     b.h(2, "link-setup-adapter", "Bluetoothアダプターの準備")
-    b.p(f"{SHORT}は、PC の Bluetooth アダプターで温湿度計のアドバタイズを受信します。温湿度計と接続・ペアリングはしません。")
+    b.p(f"{SHORT}は PC の Bluetooth アダプターで温湿度計のアドバタイズを受信します。温湿度計と接続・ペアリングはしません。")
     b.ul([
         "<strong>Windows</strong>: 設定の「Bluetooth とデバイス」で Bluetooth をオンにしてください。",
         "<strong>Linux</strong>: BlueZ（bluetoothd）が動作し、Bluetooth アダプターが有効になっている必要があります。複数のアダプターがある場合は、BluetoothController の Adapter Name で使用するアダプターを指定できます。",
@@ -440,7 +440,7 @@ def create_args(b, kind, choices_text):
 
 def p_root(b):
     b.raw('<span id="link-switchbotmeterrootobject-class"></span>')
-    b.p("SwitchBotMeterRootObject クラスは RootObject です。以下は、本クラスでサポートされるメソッドおよびプロパティの一覧です。")
+    b.p("SwitchBotMeterRootObject クラスは RootObject です。")
     b.supported([("CreateControllerAsync", "Controller のインスタンスを生成します。", "link-root-createcontrollerasync")])
     b.h(2, "link-root-generation", "SwitchBotMeterRootObjectの生成")
     b.p("Remote Engine でプロバイダーを起動した後、プロバイダーのエンドポイントに接続して RootObject を取得します。"
@@ -543,7 +543,7 @@ def p_bt(b):
          f"ConnectAsync 済みの場合、DisconnectAsync を実行しない限り本メソッドは失敗します（{c('0x10000A08')}）。"
          f"Bluetooth アダプターが使えない場合は {c('0x10100200')}、スキャンの開始に失敗した場合は {c('0x10100201')} が発生します。",
          f"スキャン方式は OS によって異なります。詳細は {b.ref('receive', '受信間隔と途絶判定')} を参照してください。"],
-        ["スキャンを停止します。配下の ThermoHygrometerController は、すべて直ちに途絶（IsAlive = false）になります。"],
+        ["スキャンを停止します。配下の ThermoHygrometerController はすべて直ちに途絶（IsAlive = false）になります。"],
         STATUS_BT, "bluetooth")
 
 
@@ -734,7 +734,7 @@ def event_page(cls, parent, var_parent, desc, timing, keys, extra_note=None):
 
 
 def p_errors(b):
-    b.p(f"{SHORT}には、以下の独自の ResultCode が存在します。エラーの原因と対策は、表示されたメッセージを確認してください。")
+    b.p(f"{SHORT}には、以下の独自の ResultCode が存在します。エラーの原因と対策は、表示されたメッセージで確認してください。")
     b.p(f"ResultCode に関しての説明、およびプロバイダーの共通的な ResultCode に関しては、{b.common('ORiN3共通マニュアル', COMMON_RESULT_CODE)}を参照してください。")
     b.table(["ResultCode", "内容", "備考"], ERRORS)
     b.p("本プロバイダーでよく発生する、ORiN3 共通の ResultCode は以下のとおりです。")
@@ -757,8 +757,8 @@ def p_mac(b):
 def p_receive(b):
     b.h(2, "link-receive-interval", "受信間隔")
     b.ul([
-        "温湿度計は約 2 秒ごとにアドバタイズを送信します。Linux（BlueZ）では、ほぼそのまま受信できます。",
-        "<strong>Windows では、受信間隔が数秒から 1 分程度</strong>になります。OS がスキャンを間欠的に行うためです（実測で最大 64 秒）。",
+        "温湿度計は約 2 秒ごとにアドバタイズを送信します。Linux（BlueZ）ではほぼそのまま受信できます。",
+        "Windows では OS がスキャンを間欠的に行うため、<strong>受信間隔が数秒から 1 分程度</strong>になります（実測で最大 64 秒）。",
     ], simple=False)
     b.h(2, "link-receive-scan", "スキャン方式")
     b.ul([
@@ -768,7 +768,7 @@ def p_receive(b):
     ], simple=False)
     b.h(2, "link-receive-stale", "途絶判定")
     b.ul([
-        "Stale Timeout Seconds のあいだ 1 回も受信できなければ「途絶」とし、温湿度・計算値・RSSI・電池残量・機種を null にします。古い値を最新の値と誤認しないためです。LastReceivedVariable は、最後に受信した日時を返し続けます。",
+        "Stale Timeout Seconds のあいだ 1 回も受信できなければ「途絶」とし、温湿度・計算値・RSSI・電池残量・機種を null にします。古い値を最新の値と誤認しないためです。LastReceivedVariable は最後に受信した日時を返し続けます。",
         "Stale Timeout Seconds の既定値（300 秒）は、Windows の受信間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。",
     ], simple=False)
 
@@ -813,7 +813,7 @@ def p_provider_id(b):
 
 
 def p_oss(b):
-    b.p("本プロバイダーで使用している OSS、およびそのライセンスは、プロバイダーのインストール先にある _License フォルダーを参照してください。")
+    b.p("本プロバイダーで使用している OSS とそのライセンスについては、プロバイダーのインストール先にある _License フォルダーを参照してください。")
     b.p("本プロバイダーのうち、作者が作成した部分のライセンスは MIT License です。同梱している株式会社デンソーウェーブ製のライブラリは MIT License の対象外で、"
         "株式会社デンソーウェーブの使用許諾に従います。")
 
@@ -857,7 +857,7 @@ def build_pages():
                             ["Rssi", "int?", "最後に受信したときの RSSI（dBm）"],
                             ["LastReceived", "DateTime", "最後に受信した日時（UTC）"]],
                            ["BluetoothController がスキャン中に、ThermoHygrometerController が生成されていない温湿度計のアドバタイズを受信したとき",
-                            "1 時間受信がなかった温湿度計は、一覧から除きます。"]))
+                            "1 時間受信がなかった温湿度計は一覧から除きます。"]))
     n += 1
     add("var_statuses", f"_src/Chapter-3/3_{n}_DeviceStatusesVariableClass.html", "DeviceStatusesVariableクラス", "クラスリファレンス",
         list_variable_page("DeviceStatusesVariable", "ThermoHygrometerController を生成済みの温湿度計の受信状況の一覧",

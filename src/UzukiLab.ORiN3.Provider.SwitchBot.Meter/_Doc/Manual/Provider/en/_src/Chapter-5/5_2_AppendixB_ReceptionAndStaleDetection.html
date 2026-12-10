@@ -95,11 +95,11 @@ table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;ver
 <section>
 <span id="link-receive"></span><h1><span class="section-number">2. </span>受信間隔と途絶判定</h1>
 <span id="link-receive-interval"></span><h2><span class="section-number">2.1. </span>受信間隔<a class="headerlink" href="#link-receive-interval" title="この見出しへのパーマリンク"></a></h2>
-<ul><li><p>温湿度計は約 2 秒ごとにアドバタイズを送信します。Linux（BlueZ）では、ほぼそのまま受信できます。</p></li><li><p><strong>Windows では、受信間隔が数秒から 1 分程度</strong>になります。OS がスキャンを間欠的に行うためです（実測で最大 64 秒）。</p></li></ul>
+<ul><li><p>温湿度計は約 2 秒ごとにアドバタイズを送信します。Linux（BlueZ）ではほぼそのまま受信できます。</p></li><li><p>Windows では OS がスキャンを間欠的に行うため、<strong>受信間隔が数秒から 1 分程度</strong>になります（実測で最大 64 秒）。</p></li></ul>
 <span id="link-receive-scan"></span><h2><span class="section-number">2.2. </span>スキャン方式<a class="headerlink" href="#link-receive-scan" title="この見出しへのパーマリンク"></a></h2>
 <ul><li><p>Windows は普段パッシブスキャンを行い、起動直後と Active Scan Interval Seconds ごとに、Active Scan Duration Seconds のあいだアクティブスキャンを行います。途絶から復帰した温湿度計を検知したときも、短時間アクティブスキャンを行います。</p></li><li><p>Linux は常にアクティブスキャンを行います。</p></li><li><p>電池残量と機種は、スキャン応答（アクティブスキャン）でしか取得できません。</p></li></ul>
 <span id="link-receive-stale"></span><h2><span class="section-number">2.3. </span>途絶判定<a class="headerlink" href="#link-receive-stale" title="この見出しへのパーマリンク"></a></h2>
-<ul><li><p>Stale Timeout Seconds のあいだ 1 回も受信できなければ「途絶」とし、温湿度・計算値・RSSI・電池残量・機種を null にします。古い値を最新の値と誤認しないためです。LastReceivedVariable は、最後に受信した日時を返し続けます。</p></li><li><p>Stale Timeout Seconds の既定値（300 秒）は、Windows の受信間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。</p></li></ul>
+<ul><li><p>Stale Timeout Seconds のあいだ 1 回も受信できなければ「途絶」とし、温湿度・計算値・RSSI・電池残量・機種を null にします。古い値を最新の値と誤認しないためです。LastReceivedVariable は最後に受信した日時を返し続けます。</p></li><li><p>Stale Timeout Seconds の既定値（300 秒）は、Windows の受信間隔でも途絶と誤判定しない長さです。短くする場合は 120 秒以上を目安にしてください。</p></li></ul>
 </section>
             </div>
           </div>

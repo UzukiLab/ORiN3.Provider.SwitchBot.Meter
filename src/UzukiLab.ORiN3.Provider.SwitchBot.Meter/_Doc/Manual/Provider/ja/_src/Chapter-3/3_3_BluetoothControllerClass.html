@@ -181,7 +181,7 @@ var meter = await bluetooth.CreateControllerAsync("Meter", thTypeName, "{ \"@Ver
 <div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>await bluetooth.ConnectAsync();
 </pre></div></div>
 <span id="link-bt-disconnectasync"></span><h3><span class="section-number">3.2.5. </span>DisconnectAsync<a class="headerlink" href="#link-bt-disconnectasync" title="この見出しへのパーマリンク"></a></h3>
-<p>スキャンを停止します。配下の ThermoHygrometerController は、すべて直ちに途絶（IsAlive = false）になります。</p>
+<p>スキャンを停止します。配下の ThermoHygrometerController はすべて直ちに途絶（IsAlive = false）になります。</p>
 <p class="template-tag">書式</p>
 <div class="highlight-cs notranslate"><div class="highlight"><pre><span></span>Task DisconnectAsync(
     CancellationToken token = default

@@ -96,7 +96,7 @@ table.docutils td,table.docutils th{border:1px solid #e1e4e5;padding:4px 8px;ver
 <span id="link-intro"></span><h1><span class="section-number">1. </span>はじめに</h1>
 <span id="link-introduction"></span>
 <p>本書は、SwitchBot 社製の温湿度計（Meter シリーズ）が送信する Bluetooth Low Energy のアドバタイズを PC の Bluetooth で受信し、温度・湿度と、露点・飽差・絶対湿度などの計算値を取得するプロバイダーのユーザーズガイドです。</p>
-<p>以降本プロバイダーをSwitchBot Meterプロバイダーと表記します。本プロバイダーと温湿度計の全体構成図を以下に示します。</p>
+<p>以降、本プロバイダーをSwitchBot Meterプロバイダーと表記します。本プロバイダーと温湿度計の全体構成図を以下に示します。</p>
 <figure class="align-default" id="link-introduction-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" role="img" aria-label="構成図" style="max-width:100%;height:auto;font-family:inherit">
   <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
@@ -154,7 +154,7 @@ var temperature = await meter.CreateVariableAsync&lt;double?&gt;("Temperature",
 double? value = await temperature.GetValueAsync();
 </pre></div></div>
 <span id="link-introduction-target"></span><h2><span class="section-number">1.2. </span>ターゲット<a class="headerlink" href="#link-introduction-target" title="この見出しへのパーマリンク"></a></h2>
-<p>本プロバイダーが対象とする機種は以下のとおりです。機種は、アドバタイズに含まれる機種バイトで判別します。</p>
+<p>本プロバイダーが対象とする機種は以下のとおりです。機種はアドバタイズに含まれる機種バイトで判別します。</p>
 <table class="docutils align-default"><thead><tr class="row-odd"><th class="head"><p>機種</p></th><th class="head"><p>機種バイト</p></th><th class="head"><p>対応状況</p></th></tr></thead><tbody><tr class="row-even"><td><p>温湿度計（Meter）</p></td><td><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td><td><p>対応（実機で確認済み）</p></td></tr><tr class="row-odd"><td><p>防水温湿度計（Indoor/Outdoor Thermo-Hygrometer）</p></td><td><p><code class="docutils literal notranslate"><span class="pre">w</span></code></p></td><td><p>対応（実機で確認済み）</p></td></tr><tr class="row-even"><td><p>温湿度計プラス（Meter Plus）</p></td><td><p><code class="docutils literal notranslate"><span class="pre">i</span></code></p></td><td><p>対応予定（データ形式は同じ。実機では未確認）</p></td></tr><tr class="row-odd"><td><p>温湿度計Pro（Meter Pro）</p></td><td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td><td><p>対応予定（実機では未確認）</p></td></tr><tr class="row-even"><td><p>CO2センサー（Meter Pro CO2）</p></td><td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td><td><p>温度・湿度のみ対応予定（実機では未確認）</p></td></tr></tbody></table>
 <p>ハブ類（Hub 2 / Hub 3 / Hub Mini Matter など）は対象外です。</p>
 <span id="link-introduction-environment"></span><h2><span class="section-number">1.3. </span>動作環境<a class="headerlink" href="#link-introduction-environment" title="この見出しへのパーマリンク"></a></h2>

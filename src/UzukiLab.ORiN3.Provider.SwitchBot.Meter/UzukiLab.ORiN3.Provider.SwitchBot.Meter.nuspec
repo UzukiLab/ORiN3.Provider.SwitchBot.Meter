@@ -9,8 +9,8 @@
     <license type="file">LICENSE.txt</license>
     <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
     <readme>Readme.md</readme>
-    <projectUrl>https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter</projectUrl>
-    <repository type="git" url="https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter.git" />
+    <projectUrl>https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter</projectUrl>
+    <repository type="git" url="https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter.git" />
     <description>Third-party ORiN3 provider for SwitchBot thermo-hygrometers (Meter series), by the Uzuki Lab project.
 Not an official product of SwitchBot, the ORiN Consortium or DENSO WAVE, and not supported by them.
 Replaces ORiN3.Provider.SwitchBot.Meter (renamed; new provider ID).

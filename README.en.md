@@ -1,6 +1,6 @@
 # UzukiLab.ORiN3.Provider.SwitchBot.Meter
 
-[![CI](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
+[![CI](https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml/badge.svg)](https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter/actions/workflows/ci.yml)
 
 [日本語](README.md) | English
 

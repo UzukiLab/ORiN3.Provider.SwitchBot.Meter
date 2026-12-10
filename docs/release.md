@@ -24,7 +24,7 @@ nuget.org にサインインし、ユーザーメニューの Trusted Publishing
 
 | 項目 | 値 |
 |---|---|
-| Repository Owner | `uzuki-lab` |
+| Repository Owner | `UzukiLab` |
 | Repository | `ORiN3.Provider.SwitchBot.Meter` |
 | Workflow File | `release.yml` |
 | Environment | `nuget` |

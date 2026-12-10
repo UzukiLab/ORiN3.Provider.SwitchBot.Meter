@@ -247,7 +247,7 @@ public class PackageMetadataTests
     [Fact]
     public void nuspec_にGitHubリポジトリのURL()
     {
-        const string url = "https://github.com/uzuki-lab/ORiN3.Provider.SwitchBot.Meter";
+        const string url = "https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter";
         var m = Meta();
         Assert.Equal(url, m.Element(N + "projectUrl")!.Value);
         var repo = m.Element(N + "repository")!;

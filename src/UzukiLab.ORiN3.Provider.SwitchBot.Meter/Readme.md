@@ -11,6 +11,7 @@ as ORiN3 Variables and Events.
 - Supported devices: SwitchBot Meter ('T'), Indoor/Outdoor Thermo-Hygrometer ('w'); Meter Plus / Meter Pro / Meter Pro CO2 (planned, not verified)
 - Provider ID: 712BDE73-863E-4146-9542-364715B7909B
 - Manual: lib/net8.0/_Doc/Manual/Provider/ja/index.html (Japanese), en/index.html (English)
+- Beta (prerelease) versions are not shown in the ORiN3 Configurator NuGet list by default: turn on the option to include prerelease packages.
 
 Object tree: Root → BluetoothController ("Adapter Name", ...) → ThermoHygrometerController ("MAC Address", ...) → Variables / Events.
 

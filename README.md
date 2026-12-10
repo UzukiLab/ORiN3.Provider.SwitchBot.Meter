@@ -56,6 +56,8 @@ ORiN3 の署名がないパッケージのため、ORiN3 Remote Engine の CLI �
 orin3.remoteengine prov install <パス>\UzukiLab.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.3.nupkg -fs
 ```
 
+β版（プレリリース版）のあいだは、ORiN3 Configurator の NuGet 一覧に初期設定では表示されません。「プレリリースを含める」をオンにすると表示されます。
+
 ## ビルドとテスト
 
 .NET 8 SDK が必要です。Windows 用の部分も Linux 上でビルドできます（`EnableWindowsTargeting`）。

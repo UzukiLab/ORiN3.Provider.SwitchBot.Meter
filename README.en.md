@@ -32,6 +32,8 @@ The package is not signed by the ORiN3 signing scheme, so the ORiN3 Remote Engin
 orin3.remoteengine prov install <path>\UzukiLab.ORiN3.Provider.SwitchBot.Meter.1.0.0-beta.3.nupkg -fs
 ```
 
+While the package is a prerelease (beta), the NuGet list in ORiN3 Configurator does not show it by default. Turn on the option to include prerelease packages to see it.
+
 ## Build and test
 
 Requires the .NET 8 SDK.

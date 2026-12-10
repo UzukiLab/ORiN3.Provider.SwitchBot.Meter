@@ -41,7 +41,7 @@ dotnet test UzukiLab.ORiN3.Provider.SwitchBot.Meter.sln
 dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 ```
 
-GitHub Actions builds and tests every push and publishes to nuget.org when a version tag is pushed (see [docs/release.md](docs/release.md), in Japanese).
+GitHub Actions builds and tests every push and publishes to nuget.org when a version tag is pushed (see [ci.yml](.github/workflows/ci.yml) and [release.yml](.github/workflows/release.yml)).
 
 The provider manual (`src/UzukiLab.ORiN3.Provider.SwitchBot.Meter/_Doc/Manual/Provider/`) and the
 [architecture page](docs/architecture.md) are written in Japanese.

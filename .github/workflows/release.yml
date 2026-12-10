@@ -7,8 +7,8 @@
 #
 # - Publishing runs in the "nuget" environment. Set "Required reviewers" on that environment so that nothing is
 #   uploaded until the owner approves the run on GitHub.
-# - Authentication uses nuget.org Trusted Publishing (no API key is stored). One-time setup on nuget.org and
-#   GitHub is described in docs/release.md.
+# - Authentication uses nuget.org Trusted Publishing (no API key is stored). The policy on nuget.org points at
+#   this repository, release.yml and the "nuget" environment; the NUGET_USER secret holds the nuget.org user name.
 name: Release
 
 on:

@@ -67,7 +67,7 @@ dotnet pack src/UzukiLab.ORiN3.Provider.SwitchBot.Meter -c Release   # → out/
 
 テストのほとんどは偽の BLE 受信部品を使うので、Bluetooth のない環境でも動きます。
 
-GitHub Actions で、push のたびにビルドとテストを行い、バージョンのタグを付けると nuget.org に公開します。手順は [docs/release.md](docs/release.md) にあります。
+GitHub Actions で、push のたびにビルドとテストを行い、バージョンのタグを付けると nuget.org に公開します（[ci.yml](.github/workflows/ci.yml)、[release.yml](.github/workflows/release.yml)）。
 
 ## フォルダー構成
 

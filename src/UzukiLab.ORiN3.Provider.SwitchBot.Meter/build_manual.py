@@ -196,7 +196,7 @@ TH_OPTIONS = [
     [c("MAC Address"), "string", "✓", "温湿度計の MAC アドレスです。指定フォーマットは MAC_FORMAT_LINK を参照してください。", "", ""],
     [c("Stale Timeout Seconds"), "number", "", "この秒数のあいだ受信がなければ「途絶」とみなし、値を null にします。詳細は STALE_LINK を参照してください。", "10~86,400", "300"],
     [c("Temperature Unit"), "string", "", "TemperatureVariable と DewPointVariable、および各 Event の通知内容の温度の単位です。大文字・小文字を区別します。", "Celsius, Fahrenheit", "Celsius"],
-    [c("Saturation Deficit Unit"), "string", "", "SaturationDeficitVariable、および各 Event の通知内容の飽差の単位です。g/m3 は飽差、kPa は飽差（VPD）です。", "g/m3, kPa", "g/m3"],
+    [c("Saturation Deficit Unit"), "string", "", "SaturationDeficitVariable、および各 Event の通知内容の飽差の単位です。g/m3 は飽差を水蒸気量の差で、kPa は飽差（VPD）を水蒸気圧の差で表した値です。", "g/m3, kPa", "g/m3"],
 ]
 
 STATUS_BT = [
